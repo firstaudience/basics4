@@ -8,7 +8,7 @@
 
 :root {
     --h_mb_hero: calc(100lvh - 15rem);
-    --h_desktop_hero: clamp(400px, calc(100lvh - 16rem), 600px);
+    --h_desktop_hero: clamp(400px, calc(100lvh - 16rem), 800px);
 }
 
 /*==================== mobile ====================*/
