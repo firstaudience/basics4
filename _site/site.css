@@ -5,65 +5,22 @@
    - フレームワーク層 (/_str/) のテーマ変数上書きや、案件・ページ固有のスタイルを記述します
    ========================================================================== */
 
-/* テーマ変数の上書き例（必要な項目だけコメントを外して調整）
+/* テーマ変数・パーツ変数の上書き例（必要な項目だけコメントを外して調整）
 :root {
     --c_header_bg: #774343;
     --c_header_bg_lighter: #885a5a;
     --c_header_bg_dark: #581f1f;
+    --h_mb_hero: calc(100lvh - 15rem);
+    --h_desktop_hero: clamp(400px, calc(100lvh - 16rem), 600px);
 }
 */
 
 /*==================== mobile ====================*/
 @media all and (max-width: 599px) {
 
-    #hero {
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        height: calc(100lvh - 15rem);
-    }
-
-    #hero ul._simpleSlider_ li {
-        height: 100%;
-    }
-
-    #hero ul._simpleSlider_ img {
-        height: 100% !important;
-        width: auto;
-    }
-
 }
 
 /*==================== desktop ====================*/
 @media all and (min-width: 600px) {
-
-    #hero {
-        box-sizing: border-box;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        height: clamp(400px, calc(100lvh - 16rem), 600px);
-    }
-
-    #hero ul._simpleSlider_ {
-        /*------ 3ヶ所の比率・サイズ合わせ ここから ------*/
-        min-height: 680px;
-        height: calc(100vw * 960 / 1440); /* 可変幅に対して画像と同比率分の高さ */
-        max-height: calc(100vh - 50px);
-        /*------ ここまで 3ヶ所の比率・サイズ合わせ ------*/
-    }
-
-    #hero ul._simpleSlider_ img {
-        /*------ 3ヶ所の比率・サイズ合わせ ここから ------*/
-        min-height: 680px;
-        min-width: 1020px;
-        /*------ ここまで 3ヶ所の比率・サイズ合わせ ------*/
-        height: auto;
-        width: 100%;
-    }
 
 }
