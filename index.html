@@ -38,16 +38,11 @@
 
 <body>
 
-    <section class="hero" data-blueprint="1">
+    <section class="hero">
         <ul class="_simpleSlider_" data-slider_delay="5000">
-            <li class="anim_zoom_in"><img src="/demo_images/slide1.jpg" alt=""></li>
-            <li class="anim_zoom_out"><img src="/demo_images/slide2.jpg" alt=""></li>
-            <li class="anim_pan_right"><img src="/demo_images/slide3.jpg" alt=""></li>
-            <li class="anim_pan_left"><img src="/demo_images/slide1.jpg" alt=""></li>
-            <li class="anim_pan_up"><img src="/demo_images/slide2.jpg" alt=""></li>
-            <li class="anim_pan_down"><img src="/demo_images/slide3.jpg" alt=""></li>
-            <li class="anim_tilt_up"><img src="/demo_images/slide1.jpg" alt=""></li>
-            <li class="anim_tilt_down"><img src="/demo_images/slide2.jpg" alt=""></li>
+            <li class="effect2"><img src="/demo_images/slide1.jpg" alt=""></li>
+            <li class="effect2"><img src="/demo_images/slide2.jpg" alt=""></li>
+            <li class="effect2"><img src="/demo_images/slide3.jpg" alt=""></li>
         </ul>
     </section>
 
@@ -58,7 +53,43 @@
             <section id="sec110">
                 <div class="base_frame">
                     <article>
-                        <p>作成中...</p>
+
+                        <style>
+                            .pickup_thumbs {
+                                list-style: none;
+                                margin: 0;
+                                padding: 0;
+                                display: flex;
+                                justify-content: space-between;
+                                gap: var(--fz_small);
+                            }
+                            .pickup_thumbs li {
+                                margin: 0;
+                                padding: 0;
+                            }
+                            .pickup_thumbs a {
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                justify-content: center;
+                                overflow: hidden;
+                                width: 11.5rem;
+                                height: 7.25rem;
+                            }
+                            .pickup_thumbs img {
+                                height: 100%;
+                            }
+                        </style>
+                        
+                        <ul class="pickup_thumbs">
+                            <li><a href=""><img src="/demo_images/01/almond_nuts.jpg" alt=""></a></li>
+                            <li><a href=""><img src="/demo_images/01/apples.jpg" alt=""></a></li>
+                            <li><a href=""><img src="/demo_images/01/paprikas.jpg" alt=""></a></li>
+                            <li><a href=""><img src="/demo_images/01/pear.jpg" alt=""></a></li>
+                            <li><a href=""><img src="/demo_images/01/pearls.jpg" alt=""></a></li>
+                            <li><a href=""><img src="/demo_images/01/pineapples.jpg" alt=""></a></li>
+                        </ul>
+
                     </article>
                 </div>
             </section>
