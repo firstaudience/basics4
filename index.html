@@ -48,47 +48,94 @@
 
     <header class="_include_" data-include_src="/_site/common.html?ver=20261205#site_header"></header>
 
+ <style>
+    @media all and (max-width: 599px) {
+        .base_frame_wide {
+            padding: var(--fz_small);
+        }
+        .pickup_thumbs {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--fz_small);
+        }
+        .pickup_thumbs li {
+            margin: 0;
+            padding: 0;
+        }
+        .pickup_thumbs a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 35vw;
+            overflow: hidden;
+        }
+        .pickup_thumbs img {
+            width: 120%;
+            height: auto;
+        }
+
+    }
+
+    @media all and (min-width: 609px) {
+        .base_frame_wide {
+            padding: 1.2vw;
+        }
+        .pickup_thumbs {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: var(--fz_std);
+        }
+        .pickup_thumbs li {
+            margin: 0;
+            padding: 0;
+        }
+        .pickup_thumbs a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 12vw;
+            overflow: hidden;
+        }
+        .pickup_thumbs img {
+            width: 120%;
+            height: auto;
+        }
+    }
+</style>
+
+<section>
+    <div class="base_frame_wide">
+        <ul class="pickup_thumbs">
+            <li><a href=""><img src="/demo_images/01/almond_nuts.jpg" alt=""></a></li>
+            <li><a href=""><img src="/demo_images/01/apples.jpg" alt=""></a></li>
+            <li><a href=""><img src="/demo_images/01/paprikas.jpg" alt=""></a></li>
+            <li><a href=""><img src="/demo_images/01/pear.jpg" alt=""></a></li>
+            <li><a href=""><img src="/demo_images/01/pineapples.jpg" alt=""></a></li>
+        </ul>
+    </div>
+</section>
+
     <main>
         <div class="crane">
             <section id="sec110">
                 <div class="base_frame">
                     <article>
 
-                        <style>
-                            .pickup_thumbs {
-                                list-style: none;
-                                margin: 0;
-                                padding: 0;
-                                display: flex;
-                                justify-content: space-between;
-                                gap: var(--fz_small);
-                            }
-                            .pickup_thumbs li {
-                                margin: 0;
-                                padding: 0;
-                            }
-                            .pickup_thumbs a {
-                                display: flex;
-                                flex-direction: column;
-                                align-items: center;
-                                justify-content: center;
-                                overflow: hidden;
-                                width: 11.5rem;
-                                height: 7.25rem;
-                            }
-                            .pickup_thumbs img {
-                                height: 100%;
-                            }
-                        </style>
-                        
-                        <ul class="pickup_thumbs">
-                            <li><a href=""><img src="/demo_images/01/almond_nuts.jpg" alt=""></a></li>
-                            <li><a href=""><img src="/demo_images/01/apples.jpg" alt=""></a></li>
-                            <li><a href=""><img src="/demo_images/01/paprikas.jpg" alt=""></a></li>
-                            <li><a href=""><img src="/demo_images/01/pear.jpg" alt=""></a></li>
-                            <li><a href=""><img src="/demo_images/01/pearls.jpg" alt=""></a></li>
-                            <li><a href=""><img src="/demo_images/01/pineapples.jpg" alt=""></a></li>
-                        </ul>
+                       
 
                     </article>
                 </div>
