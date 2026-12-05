@@ -183,6 +183,140 @@
 		opacity: 0;
 	}
 
+	/*------ mobile 画像アニメーション（Ken Burns） ------*/
+	/* 切り替えトランジション＋表示間隔をカバーするため持続時間を9sに設定 */
+
+	@keyframes kenburns_zoom_in {
+		0% {
+			transform: scale(1.06);
+		}
+		100% {
+			transform: scale(1.20);
+		}
+	}
+
+	@keyframes kenburns_zoom_out {
+		0% {
+			transform: scale(1.20);
+		}
+		100% {
+			transform: scale(1.06);
+		}
+	}
+
+	@keyframes kenburns_pan_right {
+		0% {
+			transform: scale(1.15) translate(-2.5%, -0.8%);
+		}
+		100% {
+			transform: scale(1.15) translate(2.5%, 0.8%);
+		}
+	}
+
+	@keyframes kenburns_pan_left {
+		0% {
+			transform: scale(1.15) translate(2.5%, 0.8%);
+		}
+		100% {
+			transform: scale(1.15) translate(-2.5%, -0.8%);
+		}
+	}
+
+	@keyframes kenburns_pan_up {
+		0% {
+			transform: scale(1.15) translate(0, 2.5%);
+		}
+		100% {
+			transform: scale(1.15) translate(0, -2.5%);
+		}
+	}
+
+	@keyframes kenburns_pan_down {
+		0% {
+			transform: scale(1.15) translate(0, -2.5%);
+		}
+		100% {
+			transform: scale(1.15) translate(0, 2.5%);
+		}
+	}
+
+	/* カメラのチルトアップ (下から上へ見上げる表現: 足元から屋根・空へ視線が上昇) */
+	@keyframes kenburns_tilt_up {
+		0% {
+			transform: scale(1.16) translate(0, -3.5%);
+		}
+		100% {
+			transform: scale(1.12) translate(0, 3.5%);
+		}
+	}
+
+	/* カメラのチルトダウン (上から下へ見下ろす表現: 屋根・空から足元へ視線が降下) */
+	@keyframes kenburns_tilt_down {
+		0% {
+			transform: scale(1.12) translate(0, 3.5%);
+		}
+		100% {
+			transform: scale(1.16) translate(0, -3.5%);
+		}
+	}
+
+	/* 演出指定クラス / data-animation属性 (ul全体または各liに付与して切り替え可能) */
+	._simpleSlider_.anim_zoom_in ._current_ img,
+	._simpleSlider_ li.anim_zoom_in._current_ img,
+	._simpleSlider_[data-animation="zoom_in"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="zoom_in"] img {
+		animation: kenburns_zoom_in 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_zoom_out ._current_ img,
+	._simpleSlider_ li.anim_zoom_out._current_ img,
+	._simpleSlider_[data-animation="zoom_out"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="zoom_out"] img {
+		animation: kenburns_zoom_out 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_pan_right ._current_ img,
+	._simpleSlider_ li.anim_pan_right._current_ img,
+	._simpleSlider_[data-animation="pan_right"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="pan_right"] img {
+		animation: kenburns_pan_right 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_pan_left ._current_ img,
+	._simpleSlider_ li.anim_pan_left._current_ img,
+	._simpleSlider_[data-animation="pan_left"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="pan_left"] img {
+		animation: kenburns_pan_left 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_pan_up ._current_ img,
+	._simpleSlider_ li.anim_pan_up._current_ img,
+	._simpleSlider_[data-animation="pan_up"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="pan_up"] img {
+		animation: kenburns_pan_up 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_pan_down ._current_ img,
+	._simpleSlider_ li.anim_pan_down._current_ img,
+	._simpleSlider_[data-animation="pan_down"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="pan_down"] img {
+		animation: kenburns_pan_down 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_tilt_up ._current_ img,
+	._simpleSlider_ li.anim_tilt_up._current_ img,
+	._simpleSlider_[data-animation="tilt_up"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="tilt_up"] img {
+		animation: kenburns_tilt_up 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_tilt_down ._current_ img,
+	._simpleSlider_ li.anim_tilt_down._current_ img,
+	._simpleSlider_[data-animation="tilt_down"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="tilt_down"] img {
+		animation: kenburns_tilt_down 9s ease-out forwards;
+	}
+
 }
 
 /*==================== desktop ====================*/
@@ -368,6 +502,140 @@
     ._simpleSlider_ li.effect3._waiting_ {
 		z-index: 1;
 		opacity: 0;
+	}
+
+	/*------ desktop 画像アニメーション（Ken Burns） ------*/
+	/* 切り替えトランジション＋表示間隔をカバーするため持続時間を9sに設定 */
+
+	@keyframes kenburns_zoom_in {
+		0% {
+			transform: scale(1.06);
+		}
+		100% {
+			transform: scale(1.20);
+		}
+	}
+
+	@keyframes kenburns_zoom_out {
+		0% {
+			transform: scale(1.20);
+		}
+		100% {
+			transform: scale(1.06);
+		}
+	}
+
+	@keyframes kenburns_pan_right {
+		0% {
+			transform: scale(1.15) translate(-2.5%, -0.8%);
+		}
+		100% {
+			transform: scale(1.15) translate(2.5%, 0.8%);
+		}
+	}
+
+	@keyframes kenburns_pan_left {
+		0% {
+			transform: scale(1.15) translate(2.5%, 0.8%);
+		}
+		100% {
+			transform: scale(1.15) translate(-2.5%, -0.8%);
+		}
+	}
+
+	@keyframes kenburns_pan_up {
+		0% {
+			transform: scale(1.15) translate(0, 2.5%);
+		}
+		100% {
+			transform: scale(1.15) translate(0, -2.5%);
+		}
+	}
+
+	@keyframes kenburns_pan_down {
+		0% {
+			transform: scale(1.15) translate(0, -2.5%);
+		}
+		100% {
+			transform: scale(1.15) translate(0, 2.5%);
+		}
+	}
+
+	/* カメラのチルトアップ (下から上へ見上げる表現: 足元から屋根・空へ視線が上昇) */
+	@keyframes kenburns_tilt_up {
+		0% {
+			transform: scale(1.16) translate(0, -3.5%);
+		}
+		100% {
+			transform: scale(1.12) translate(0, 3.5%);
+		}
+	}
+
+	/* カメラのチルトダウン (上から下へ見下ろす表現: 屋根・空から足元へ視線が降下) */
+	@keyframes kenburns_tilt_down {
+		0% {
+			transform: scale(1.12) translate(0, 3.5%);
+		}
+		100% {
+			transform: scale(1.16) translate(0, -3.5%);
+		}
+	}
+
+	/* 演出指定クラス / data-animation属性 (ul全体または各liに付与して切り替え可能) */
+	._simpleSlider_.anim_zoom_in ._current_ img,
+	._simpleSlider_ li.anim_zoom_in._current_ img,
+	._simpleSlider_[data-animation="zoom_in"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="zoom_in"] img {
+		animation: kenburns_zoom_in 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_zoom_out ._current_ img,
+	._simpleSlider_ li.anim_zoom_out._current_ img,
+	._simpleSlider_[data-animation="zoom_out"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="zoom_out"] img {
+		animation: kenburns_zoom_out 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_pan_right ._current_ img,
+	._simpleSlider_ li.anim_pan_right._current_ img,
+	._simpleSlider_[data-animation="pan_right"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="pan_right"] img {
+		animation: kenburns_pan_right 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_pan_left ._current_ img,
+	._simpleSlider_ li.anim_pan_left._current_ img,
+	._simpleSlider_[data-animation="pan_left"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="pan_left"] img {
+		animation: kenburns_pan_left 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_pan_up ._current_ img,
+	._simpleSlider_ li.anim_pan_up._current_ img,
+	._simpleSlider_[data-animation="pan_up"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="pan_up"] img {
+		animation: kenburns_pan_up 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_pan_down ._current_ img,
+	._simpleSlider_ li.anim_pan_down._current_ img,
+	._simpleSlider_[data-animation="pan_down"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="pan_down"] img {
+		animation: kenburns_pan_down 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_tilt_up ._current_ img,
+	._simpleSlider_ li.anim_tilt_up._current_ img,
+	._simpleSlider_[data-animation="tilt_up"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="tilt_up"] img {
+		animation: kenburns_tilt_up 9s ease-out forwards;
+	}
+
+	._simpleSlider_.anim_tilt_down ._current_ img,
+	._simpleSlider_ li.anim_tilt_down._current_ img,
+	._simpleSlider_[data-animation="tilt_down"] ._current_ img,
+	._simpleSlider_ li._current_[data-animation="tilt_down"] img {
+		animation: kenburns_tilt_down 9s ease-out forwards;
 	}
 
 }

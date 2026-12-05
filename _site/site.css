@@ -51,12 +51,13 @@
 @media all and (min-width: 600px) {
 
     #hero {
+        box-sizing: border-box;
         position: relative;
         overflow: hidden;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        height: calc(100lvh - 16rem);
+        height: clamp(400px, calc(100lvh - 16rem), 600px);
     }
 
     #hero ul._simpleSlider_ {
