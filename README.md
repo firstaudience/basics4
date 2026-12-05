@@ -18,6 +18,7 @@
 ├── _str/                         # フレームワーク層（共通骨格・パーツ）
 │   ├── b4_elements.css           # HTML要素リセット・タイポグラフィ・ヘルパークラス
 │   ├── b4_structure.css          # サイト基本骨格・CSS変数
+│   ├── b4_layout_frame.css       # 局所レイアウト・カラムパーツ（CSS）
 │   ├── b4_part_hero.css          # ヒーローエリアパーツ（CSS）
 │   ├── b4_part_include.js        # 外部HTMLパーツ読み込み（JS）
 │   ├── b4_part_simpleSlider.css  # スライダーパーツ（CSS）

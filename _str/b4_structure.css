@@ -97,6 +97,7 @@ body {
 @media all and (max-width: 599px) {
 
     main {
+        padding: var(--fz_double) 0;
         background: var(--c_bg_pale);
     }
 
@@ -322,6 +323,7 @@ body {
 @media all and (min-width: 600px) {
 
     main {
+        padding: var(--fz_double) 0;
         min-width: var(--w_desktop_minw);
         background: var(--c_bg_pale);
     }

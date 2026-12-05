@@ -1,0 +1,164 @@
+@charset "utf-8";
+
+/* ==================== INDEX ====================
+
+	A.desktop (min-width: 600px)
+	A1.カラム
+	A2.
+	A3.
+
+	B.mobile (max-width: 599px)
+	B1.カラム
+	B2.
+	B3.
+
+==================== INDEX ==================== */
+
+
+@media all and (min-width: 600px) {
+
+	/*==================== desktop カラム ====================*/
+
+	.flexcols {
+		display: flex;
+		column-gap: var(--fz_large);
+	}
+
+	.flexcols.even_2 > .col,
+	.flexcols.even_2__2 > .col {
+		width: 50%;
+	}
+
+	.flexcols.even_3 > .col,
+	.flexcols.even_3__2 > .col {
+		width: 33.33%;
+	}
+
+	.flexcols.even_4 > .col,
+	.flexcols.even_4__2 > .col {
+		width: 25%;
+	}
+
+	.flexcols.fix_1_3 > .col:first-child {
+		width: 25%;
+	}
+
+	.flexcols.fix_1_3 > .col:last-child {
+		width: 75%;
+	}
+
+	.flexcols.fix_3_1 > .col:first-child {
+		width: 75%;
+	}
+
+	.flexcols.fix_3_1 > .col:last-child {
+		width: 25%;
+	}
+
+	.cols_reverse,
+	._cols_reverse {
+		flex-direction: row-reverse;
+	}
+
+	.gap_none,
+	._gap_none {
+		column-gap: 0;
+		row-gap: 0;
+	}
+
+	.cols_wrap,
+	._cols_wrap {
+		flex-wrap: wrap;
+	}
+
+	.flexcols > .col {
+		flex-grow: 1;
+	}
+
+}
+
+
+@media all and (max-width: 599px) {
+
+	/*==================== mobile カラム ====================*/
+
+	.flexcols {
+		display: flex;
+		flex-direction: column;
+		row-gap: 0;
+		column-gap: 0;
+	}
+
+	.flexcols.cols_reverse,
+	.flexcols.__cols_reverse {
+		flex-direction: column-reverse;
+	}
+
+	.flexcols.gap_none,
+	.flexcols.__gap_none {
+		row-gap: 0;
+		column-gap: 0;
+	}
+
+	.flexcols.even_2__2,
+	.flexcols.even_3__2,
+	.flexcols.even_4__2 {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+        justify-content: space-between;
+	}
+
+	.flexcols.even_2__2.cols_reverse,
+	.flexcols.even_3__2.cols_reverse,
+	.flexcols.even_4__2.cols_reverse,
+	.flexcols.even_2__2.__cols_reverse,
+	.flexcols.even_3__2.__cols_reverse,
+	.flexcols.even_4__2.__cols_reverse {
+		flex-direction: row-reverse;
+	}
+
+	.flexcols.even_2__2 > .col,
+	.flexcols.even_3__2 > .col,
+	.flexcols.even_4__2 > .col {
+		flex-basis: 47%;
+        flex-grow: 0;
+	}
+
+	.flexcols .gap_none,
+	.flexcols .__gap_none {
+		column-gap: 0;
+	}
+
+	.flexcols .row_gap_none,
+	.flexcols .__row_gap_none {
+		row-gap: 0;
+	}
+
+	.flexcols.even_2__2 > .cols_reverse,
+	.flexcols.even_2__2 > .__cols_reverse,
+	.flexcols.even_3__2 > .cols_reverse,
+	.flexcols.even_3__2 > .__cols_reverse,
+	.flexcols.even_4__2 > .cols_reverse,
+	.flexcols.even_4__2 > .__cols_reverse {
+		flex-direction: column-reverse;
+	}
+
+	.flexcols .cols_wrap,
+	.flexcols .__cols_wrap {
+		flex-wrap: wrap;
+	}
+
+	.flexcols.even_2__2 > .cols_wrap,
+	.flexcols.even_2__2 > .__cols_wrap,
+	.flexcols.even_3__2 > .cols_wrap,
+	.flexcols.even_3__2 > .__cols_wrap,
+	.flexcols.even_4__2 > .cols_wrap,
+	.flexcols.even_4__2 > .__cols_wrap {
+		flex-wrap: wrap;
+	}
+
+
+	/*==================== mobile サイドバー ====================*/
+
+}

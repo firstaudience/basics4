@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/_str/b4_elements.css">
+    <link rel="stylesheet" href="/_str/b4_structure.css">
+    <link rel="stylesheet" href="/_str/b4_layout_frame.css">
+
+    <link rel="stylesheet" href="/_str/b4_part_simpleSlider.css">
+    <link rel="stylesheet" href="/_str/b4_part_hero.css">
+    <script src="/_str/b4_part_include.js" defer></script>
+    <script src="/_str/b4_part_simpleSlider.js" defer></script>
+    <script src="/_str/b4_que.js" defer></script>
+
+    <link rel="stylesheet" href="/_site/site.css">
+
+    <!--
+        <meta property="og:url" content="$URL">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="$thumbnail_uri">
+        <meta property="og:title" content="$title">
+        <meta property="og:description" content="$description">
+        -->
+
+    <title>Basics 4</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+</head>
+
+<body>
+    <header class="_include_" data-include_src="/_site/common.html?ver=20261205#site_header"></header>
+
+    <main>
+
+        <div class="base_frame">
+            <h1>仕様書</h1>
+        </div>
+
+        <div class="crane">
+
+
+            <section id="sec110">
+                <div class="base_frame">
+                    <article>
+                        
+                        <h2>class値の命名ルール</h2>
+                        <h3>デバイス専用class値</h3>
+                        <p>画面幅の分岐により有効/無効となる。</p>
+                        <dl>
+                            <dt><strong>幅600px以上の画面（PC・タブレット）のみで有効 : 先頭が <span class="code notice">_</span> （アンダースコア一つ）</strong></dt>
+                            <dd>例: <span class="code">&lt;img class="<span class="notice">_fit_width</span>"&gt;</span>
+                            <br>例: <span class="code">&lt;br class="<span class="notice">_</span>"&gt;</span><br><small>一つ目はclassの有効/無効を、二つ目は要素の表示/非表示の切り替え</small></dd>
+                            <dt><strong>幅599px以下の画面（主にスマートフォン）のみで有効 : 先頭が <span class="code notice">__</span> （アンダースコア二つ）</strong></dt>
+                            <dd>例: <span class="code">&lt;img class="<span class="notice">__fit_height</span>"&gt;</span>
+                            <br>例: <span class="code">&lt;br class="<span class="notice">__</span>"&gt;</span><br><small>一つ目はclassの有効/無効を、二つ目は要素の表示/非表示の切り替え</small></dd>
+                        </dl>
+                        <h3>JSと連携しているパーツ</h3>
+                        <ul>
+                        <li><abbr title="JavaScript">JS</abbr>連携を必須としている箇所のclass値は、<strong>先頭と末尾が <span class="code">_</span> （アンダースコア）</strong>になっています。
+                            <p>これらのパーツは連携しているJSを読み込まないと正しく表示・動作しません。
+                            <br><span class="code">class="<span class="notice">_scrollToTop_</span>"</span></p>
+                        </li>
+                        </ul>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <section id="sec120">
+                <div class="base_frame">
+                    <article>
+              
+                        <h2>ユーティリティクラス一覧</h2>
+                        <p>レイアウトや文章表現の細部でよく使われる機能を、class定義しています。
+                            <br><span class="code"><a href="/_str/style_elements_a.css">style_elements_a.css</a></span> に記述</p>
+                        
+                        <div class="_x_scroll_area">
+                            <table class="std width_max sans_serif text_brief">
+                            <caption class="text_small">最終更新日: 2022.03.14</caption>
+                            <col span="1" style="width: 25%;">
+                            <col span="1" style="width: 25%;">
+                            <col span="1" style="width: 25%;">
+                            <col span="1" style="width: 25%;">
+                            <thead>
+                                <tr >
+                                <th>&nbsp;</th>
+                                <th scope="col">全メディア適用</th>
+                                <th scope="col">desktop<br>PC・iPad画面向け<br> (min-width: 600px)</th>
+                                <th scope="col">mobile<br>スマートフォン画面向け<br> (max-width: 599px)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                <th colspan="4">表示形態</th>
+                                </tr>
+                                <tr>
+                                <th scope="row">排他的表示</th>
+                                <td>-</td>
+                                <td>_ （アンダースコア一つのみ）
+                                    <p>例: <span class="code">&lt;br class=&quot;_&quot;&gt;</span></p>
+                                    <p class="margin_bottom_none">当該HTML要素を<br>PC向け画面では表示<br>スマートフォン向けでは非表示</p>
+                                </td>
+                                <td>__（アンダースコア二つのみ）
+                                    <p>例: <span class="code">&lt;br class=&quot;__&quot;&gt;</span></p>
+                                    <p class="margin_bottom_none">当該HTML要素を<br>スマートフォン向け画面では表示<br>PC向けでは非表示</p>
+                                </td>
+                                </tr>
+                                <tr>
+                                <th scope="row">display: none;</th>
+                                <td>disp_none</td>
+                                <td>_disp_none</td>
+                                <td>__disp_none</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">display: inline-block;</th>
+                                <td>inline_block</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th colspan="4">書体・タイポグラフィー</th>
+                                </tr>
+                                <tr>
+                                <th scope="row">セリフ（明朝体）に</th>
+                                <td>serif</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">サンセリフ（ゴシック体）に</th>
+                                <td>sans_serif</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">文字サイズ極小</th>
+                                <td>text_small</td>
+                                <td>_text_small</td>
+                                <td>__text_small</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">文字サイズ小</th>
+                                <td>text_brief</td>
+                                <td>_text_brief</td>
+                                <td>__text_brief</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">見出しと同等の文字サイズ</th>
+                                <td>h2 (クラス値であることに注意)<br>h3 (クラス値であることに注意)<br>h4 (クラス値であることに注意)</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">字詰め<br>font-feature-settings: "palt";</th>
+                                <td>font_feature_palt</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">字詰め<br>font-feature-settings: "pkna";</th>
+                                <td>font_feature_pkna</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">字詰め<br>font-feature-settings: "pwid";</th>
+                                <td>font_feature_pwid</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">行における文字の均等配置<br>text-align: justify; および<br>text-justify: inter-ideograph;</th>
+                                <td>text_justify</td>
+                                <td>_text_justify</td>
+                                <td>__text_justify</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">white-space: nowrap;</th>
+                                <td>nowrap</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">word-break: break-all;</th>
+                                <td>word_break_all</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">word-break: break-word;</th>
+                                <td>word_break_word</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">font-style: oblique;</th>
+                                <td>.italic または
+                                    <br>.oblique</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">font-style: normal;</th>
+                                <td>.font-normal</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">text-decoration: underline !important;</th>
+                                <td>.underline</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">text-decoration: overline !important;</th>
+                                <td>.overline</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th colspan="4">レイアウト</th>
+                                </tr>
+                                <tr>
+                                <th scope="row">text-align: center;</th>
+                                <td>align_center</td>
+                                <td>_align_center</td>
+                                <td>__align_center</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">text-align: right;</th>
+                                <td>align_right</td>
+                                <td>_align_right</td>
+                                <td>__align_right</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">text-align: left <span class="notice">!important</span>;</th>
+                                <td>align_left</td>
+                                <td>_align_left</td>
+                                <td>__align_left</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">vertical-align: top;</th>
+                                <td>valign_top</td>
+                                <td>_valign_top</td>
+                                <td>__valign_top</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">vertical-align: middle;</th>
+                                <td>valign_middle</td>
+                                <td>_valign_middle</td>
+                                <td>__valign_middle</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">vertical-align: bottom;</th>
+                                <td>valign_bottom</td>
+                                <td>_valign_bottom</td>
+                                <td>__valign_bottom</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">上マージンを打ち消す
+                                    <br>margin-top: 0 <span class="notice">!important</span>;</th>
+                                <td>margin_top_none</td>
+                                <td>_margin_top_none</td>
+                                <td>__margin_top_none</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">下マージンを打ち消す
+                                    <br>margin-bottom: 0 <span class="notice">!important</span>;</th>
+                                <td>margin_bottom_none</td>
+                                <td>_margin_bottom_none</td>
+                                <td>__margin_bottom_none</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">上下マージンを打ち消す
+                                    <br>margin-top: 0 <span class="notice">!important</span>; および
+                                    <br>margin-bottom: 0 <span class="notice">!important</span>;</th>
+                                <td>margin_vside_none</td>
+                                <td>_margin_vside_none</td>
+                                <td>__margin_vside_none</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">右マージンを打ち消す
+                                    <br>margin-right: 0 <span class="notice">!important</span>;</th>
+                                <td>margin_right_none</td>
+                                <td>_margin_right_none</td>
+                                <td>__margin_right_none</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">左マージンを打ち消す
+                                    <br>margin-left: 0 <span class="notice">!important</span>;</th>
+                                <td>margin_left_none</td>
+                                <td>_margin_left_none</td>
+                                <td>__margin_left_none</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">左右マージンを打ち消す
+                                    <br>margin-right: 0 <span class="notice">!important</span>; および
+                                    <br>margin-left: 0 <span class="notice">!important</span>;</th>
+                                <td>margin_hside_none</td>
+                                <td>_margin_hside_none</td>
+                                <td>__margin_hside_none</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">上マージンを標準テキスト２行分に</th>
+                                <td>margin_top_double</td>
+                                <td>_margin_top_double</td>
+                                <td>__margin_top_double</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">下マージンを標準テキスト２行分に</th>
+                                <td>margin_bottom_double</td>
+                                <td>_margin_bottom_double</td>
+                                <td>__margin_bottom_double</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">上下マージンを標準テキスト２行分に</th>
+                                <td>margin_vside_double</td>
+                                <td>_margin_vside_double</td>
+                                <td>__margin_vside_double</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">上マージンを5pxに</th>
+                                <td>margin_top_little</td>
+                                <td>_margin_top_little</td>
+                                <td>__margin_top_little</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">下マージンを5pxに</th>
+                                <td>margin_bottom_little</td>
+                                <td>_margin_bottom_little</td>
+                                <td>__margin_bottom_little</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">上下マージンを5pxに</th>
+                                <td>margin_vside_little</td>
+                                <td>_margin_vside_little</td>
+                                <td>__margin_vside_little</td>
+                                </tr>
+                                <tr>
+                                <th colspan="4">要素の幅と高さ</th>
+                                </tr>
+                                <tr>
+                                <th scope="row">横幅を最大に</th>
+                                <td>width_max</td>
+                                <td>_width_max</td>
+                                <td>__width_max</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">横幅を75%に</th>
+                                <td>width_medium</td>
+                                <td>_width_medium</td>
+                                <td>__width_medium</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">横幅を半分に</th>
+                                <td>width_half</td>
+                                <td>_width_half</td>
+                                <td>__width_half</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">横幅を3分の1に</th>
+                                <td>width_one_third</td>
+                                <td>_width_one_third</td>
+                                <td>__width_one_third</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">横幅を25%に</th>
+                                <td>width_quarter</td>
+                                <td>_width_quarter</td>
+                                <td>__width_quarter</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">横幅を固定幅に<br>※ただしこれは設定例</th>
+                                <td>width_fix640
+                                    <br>width_fix800
+                                    <br>width_fix1024
+                                </td>
+                                <td>_width_fix640
+                                    <br>_width_fix800
+                                    <br>_width_fix1024
+                                </td>
+                                <td>__width_fix640
+                                    <br>__width_fix800
+                                    <br>__width_fix1024
+                                </td>
+                                </tr>
+                                <tr>
+                                <th scope="row">画像の幅を親要素にあわせる</th>
+                                <td>figure.fit_width
+                                    <br>img.fit_width
+                                </td>
+                                <td>figure._fit_width
+                                    <br>img._fit_width
+                                </td>
+                                <td>figure.__fit_width
+                                    <br>img.__fit_width
+                                </td>
+                                </tr>
+                                <tr>
+                                <th scope="row">画像の高さを親要素にあわせる</th>
+                                <td>figure.fit_height
+                                    <br>img.fit_height
+                                </td>
+                                <td>figure._fit_height
+                                    <br>img._fit_height
+                                </td>
+                                <td>figure.__fit_height
+                                    <br>img.__fit_height
+                                </td>
+                                </tr>
+                                <tr>
+                                <th scope="row">画像の幅を標準幅に<br>※PCでは成行き幅
+                                    <p class="margin_bottom_none">初期値<br> desktop: 幅640px / 縦auto<br>mobile: 幅100% / 縦auto</p></th>
+                                <td>figure.width_std
+                                    <br>img.width_std
+                                </td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">画像の高さを標準高さに<br>※PCでは成行き幅
+                                    <p class="margin_bottom_none">初期値<br> desktop: 幅auto / 縦640px<br>mobile: 幅100% / 縦auto</p></th>
+                                <td>figure.height_std
+                                    <br>img.height_std
+                                </td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th colspan="4">リスト</th>
+                                </tr>
+                                <tr>
+                                <th scope="row">リストのインデントを0にする</th>
+                                <td>ol.indent_none
+                                    <br>ul.indent_none</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">li項目の上下間隔をやや詰める</th>
+                                <td>ol.tight
+                                    <br>ul.tight</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style: none;</th>
+                                <td>ol.style_none
+                                    <br>ul.style_none</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: disc;</th>
+                                <td>ol.disc
+                                    <br>ul.disc</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: circle;</th>
+                                <td>ol.circle
+                                    <br>ul.circle</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: square;</th>
+                                <td>ol.square
+                                    <br>ul.square</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: lower-roman;</th>
+                                <td>ol.lower_roman
+                                    <br>ul.lower_roman</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: upper-roman;</th>
+                                <td>ol.upper_roman
+                                    <br>ul.upper_roman</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: lower-greek;</th>
+                                <td>ol.lower_greek
+                                    <br>ul.lower_greek</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: upper-greek;</th>
+                                <td>ol.upper_greek
+                                    <br>ul.upper_greek</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: lower-alpha;</th>
+                                <td>ol.lower_alpha
+                                    <br>ul.lower_alpha</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: upper-alpha;</th>
+                                <td>ol.upper_alpha
+                                    <br>ul.upper_alpha</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: decimal;</th>
+                                <td>ol.decimal
+                                    <br>ul.decimal</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">list-style-type: decimal-leading-zero;</th>
+                                <td>ol.decimal_leading_zero
+                                    <br>ul.decimal_leading_zero</td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th colspan="4">テキストデコレーション</th>
+                                </tr>
+                                <tr>
+                                <th scope="row">メモ</th>
+                                <td><span class="note">note</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">コメント</th>
+                                <td><span class="comment">comment</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">注意</th>
+                                <td><span class="notice">notice</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">おすすめ</th>
+                                <td><span class="recommend">recommend</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">新着</th>
+                                <td><span class="arrival">arrival</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">利用可能</th>
+                                <td><span class="available">available</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">利用不可</th>
+                                <td><span class="disabled">disabled</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th scope="row">安全</th>
+                                <td><span class="safety">safety</span></td>
+                                <td>-</td>
+                                <td>-</td>
+                                </tr>
+                                <tr>
+                                <th colspan="4">補完要素</th>
+                                </tr>
+                                <tr>
+                                <th scope="row">ショルダーテキスト（見出し上の小テキスト）</th>
+                                <td>ahead_title<br>sub_title</td>
+                                <td>_ahead_title<br>_sub_title</td>
+                                <td>__ahead_title<br>__sub_title</td>
+                                </tr>
+                            </tbody>
+                            </table>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+        </div>
+    </main>
+
+    <footer class="_include_" data-include_src="/_site/common.html?ver=20261205#site_footer"></footer>
+
+</body>
+
+</html>

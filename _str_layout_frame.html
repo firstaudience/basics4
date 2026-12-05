@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/_str/b4_elements.css">
+    <link rel="stylesheet" href="/_str/b4_structure.css">
+    <link rel="stylesheet" href="/_str/b4_layout_frame.css">
+
+    <link rel="stylesheet" href="/_str/b4_part_simpleSlider.css">
+    <link rel="stylesheet" href="/_str/b4_part_hero.css">
+    <script src="/_str/b4_part_include.js" defer></script>
+    <script src="/_str/b4_part_simpleSlider.js" defer></script>
+    <script src="/_str/b4_que.js" defer></script>
+
+    <link rel="stylesheet" href="/_site/site.css">
+
+    <!--
+        <meta property="og:url" content="$URL">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="$thumbnail_uri">
+        <meta property="og:title" content="$title">
+        <meta property="og:description" content="$description">
+        -->
+
+    <title>Basics 4</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+</head>
+
+<body>
+    <header class="_include_" data-include_src="/_site/common.html?ver=20261205#site_header"></header>
+
+    <main>
+
+        <div class="base_frame">
+            <h1>局所レイアウトパターン</h1>
+            <div class="legend">
+                <h3 class="margin_vside_none">摘要</h3>
+                <ul>
+                    <li><span data-blueprint="1">.flexcols</span></li>
+                    <li><span data-blueprint="2">.col</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="crane">
+
+            <section id="sec110">
+                <div class="base_frame">
+                    <article>
+                        
+                        <h2>カラム</h2>
+              
+                        <p>display: flex; による実装。</p>
+
+                        <h3>基礎構造</h3>
+                        <p>flexboxのカラムの幅は「内包物の幅によって変化する」というスタイリングの基本仕様に留意する必要がある。</p>
+
+                        <h4 class="code notice">div.flexcols</h4>
+                        <div class="flexcols" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code notice">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code notice">div.col</span> 
+                            <p>私のこんど書く「私本太平記」もその一つに入るわけである。けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+
+                        <h3>カラムの間隔をゼロに</h3>
+                        <h4 class="code notice">div.flexcols<span class="notice">.gap_none</span></h4>
+                        <div class="flexcols gap_none" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code notice">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code notice">div.col</span> 
+                            <p>私のこんど書く「私本太平記」もその一つに入るわけである。けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+                        
+                        <h3>カラムの列びを逆順に</h3>
+                        <h4 class="code">div.flexcols<span class="notice">.cols_reverse</span></h4>
+                        <div class="flexcols cols_reverse" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>(1)むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>(2)室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+                        
+                        <h3>カラムの列びを逆順に（デスクトップのみ）</h3>
+                        <h4 class="code">div.flexcols<span class="notice">._cols_reverse</span></h4>
+                        <div class="flexcols _cols_reverse" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>(1)むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>(2)室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+                        
+                        <h3>カラムの列びを逆順に（スマートフォンのみ）</h3>
+                        <h4 class="code">div.flexcols<span class="notice">.__cols_reverse</span></h4>
+                        <div class="flexcols __cols_reverse" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>(1)むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>(2)室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+
+                        <h3>均等2分割</h3>
+                        <h4 class="code">div.flexcols<span class="notice">.even_2</span></h4>
+                        <div class="flexcols even_2" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>私のこんど書く「私本太平記」もその一つに入るわけである。けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+
+                        <h3>均等2分割、スマートフォンでも2カラムのまま</h3>
+                        <h4 class="code">div.flexcols<span class="notice">.even_2__2</span></h4>
+                        <div class="flexcols even_2__2" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>私のこんど書く「私本太平記」もその一つに入るわけである。けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+                        
+                        <h3>均等3分割</h3>
+                        
+                        <h4 class="code">div.flexcols<span class="notice">.even_3</span></h4>
+                        <div class="flexcols even_3" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+                        <h4>3分割比較用（均等でない）</h4>
+                        <h5 class="code">div.flexcols</h5>
+                        <div class="flexcols" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+                        <h4>回り込み定義</h4>
+                        <h5 class="code">div.flexcols.even_3<span class="notice">.cols_wrap</span></h5>
+                        <div class="flexcols even_3 cols_wrap" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。</p>
+                            </div>
+                        </div>
+
+                        <h3>均等3分割、スマートフォンでは2カラムに</h3>
+                        
+                        <h4 class="code">div.flexcols<span class="notice">.even_3__2</span></h4>
+                        <div class="flexcols even_3__2" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+                        
+                        <h3>均等4分割</h3>
+                        
+                        <h4 class="code">div.flexcols<span class="notice">.even_4</span></h4>
+                        <div class="flexcols even_4" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+                        <h4>4分割比較用（均等でない）</h4>
+                        <h5 class="code">div.flexcols</h5>
+                        <div class="flexcols" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+                        <h4>回り込み定義</h4>
+                        <h5 class="code">div.flexcols.even_4<span class="notice">.cols_wrap</span></h5>
+                        <div class="flexcols even_4 cols_wrap" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。</p>
+                            </div>
+                        </div>
+
+                        <h3>均等4分割、スマートフォンでは2カラムに</h3>
+                        
+                        <h4 class="code">div.flexcols<span class="notice">.even_4__2</span></h4>
+                        <div class="flexcols even_4__2" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+
+                        <h3>幅の比率を 1:3 に固定</h3>
+                        
+                        <h4 class="code">div.flexcols<span class="notice">.fix_1_3</span></h4>
+                        <div class="flexcols fix_1_3" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>私のこんど書く「私本太平記」もその一つに入るわけである。けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+
+                        <h3>幅の比率を 3:1 に固定</h3>
+                        
+                        <h4 class="code">div.flexcols<span class="notice">.fix_3_1</span></h4>
+                        <div class="flexcols fix_3_1" data-blueprint="1">
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>むかしから、“太平楽”という言葉がある。クリスマスからつづいてまだ不足顔の<ruby><rb>醒</rb><rp>（</rp><rt>さ</rt><rp>）</rp></ruby>めない“正月の亭主族”のごとき者をいったのだろう。語源は「太平記」以前であるにちがいない。それが古典の太平記に用いられてから謡曲、民劇、小説などでさらに一般化したのである。室町期の記録もの、お<ruby><rb>伽草子</rb><rp>（</rp><rt>とぎぞうし</rt><rp>）</rp></ruby>。</p>
+                            </div>
+                            <div class="col" data-blueprint="2"><span class="code">div.col</span> 
+                            <p>また江戸時代の小説類などおよそ“太平記”という書題を取ったものは百種以上にものぼるであろうか。たとえば「お伽太平記」「ごばん太平記」「女太平記」「東国太平記」「化物太平記」近年でも「新聞太平記」「何々太平記」など、とてもかぞえきれない。私のこんど書く「私本太平記」もその一つに入るわけである。けれど無数の書名は、じっさいには、ほんとの太平記の内容とは、何のかかわりもなく、ただその“太平”ということばの持つ広さや<ruby><rb>漠</rb><rp>（</rp><rt>ばく</rt><rp>）</rp></ruby>とした思わせぶりに<ruby><rb>仮托</rb><rp>（</rp><rt>かたく</rt><rp>）</rp></ruby>したものが大部分であるといってよい。</p>
+                            </div>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+        </div>
+    </main>
+
+    <footer class="_include_" data-include_src="/_site/common.html?ver=20261205#site_footer"></footer>
+
+</body>
+
+</html>
