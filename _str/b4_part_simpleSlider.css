@@ -260,60 +260,44 @@
 		}
 	}
 
-	/* 演出指定クラス / data-animation属性 (ul全体または各liに付与して切り替え可能) */
+	/* 演出指定クラス (ul全体または各liに付与して切り替え可能) */
 	._simpleSlider_.anim_zoom_in ._current_ img,
-	._simpleSlider_ li.anim_zoom_in._current_ img,
-	._simpleSlider_[data-animation="zoom_in"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="zoom_in"] img {
+	._simpleSlider_ li.anim_zoom_in._current_ img {
 		animation: kenburns_zoom_in 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_zoom_out ._current_ img,
-	._simpleSlider_ li.anim_zoom_out._current_ img,
-	._simpleSlider_[data-animation="zoom_out"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="zoom_out"] img {
+	._simpleSlider_ li.anim_zoom_out._current_ img {
 		animation: kenburns_zoom_out 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_pan_right ._current_ img,
-	._simpleSlider_ li.anim_pan_right._current_ img,
-	._simpleSlider_[data-animation="pan_right"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="pan_right"] img {
+	._simpleSlider_ li.anim_pan_right._current_ img {
 		animation: kenburns_pan_right 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_pan_left ._current_ img,
-	._simpleSlider_ li.anim_pan_left._current_ img,
-	._simpleSlider_[data-animation="pan_left"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="pan_left"] img {
+	._simpleSlider_ li.anim_pan_left._current_ img {
 		animation: kenburns_pan_left 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_pan_up ._current_ img,
-	._simpleSlider_ li.anim_pan_up._current_ img,
-	._simpleSlider_[data-animation="pan_up"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="pan_up"] img {
+	._simpleSlider_ li.anim_pan_up._current_ img {
 		animation: kenburns_pan_up 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_pan_down ._current_ img,
-	._simpleSlider_ li.anim_pan_down._current_ img,
-	._simpleSlider_[data-animation="pan_down"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="pan_down"] img {
+	._simpleSlider_ li.anim_pan_down._current_ img {
 		animation: kenburns_pan_down 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_tilt_up ._current_ img,
-	._simpleSlider_ li.anim_tilt_up._current_ img,
-	._simpleSlider_[data-animation="tilt_up"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="tilt_up"] img {
+	._simpleSlider_ li.anim_tilt_up._current_ img {
 		animation: kenburns_tilt_up 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_tilt_down ._current_ img,
-	._simpleSlider_ li.anim_tilt_down._current_ img,
-	._simpleSlider_[data-animation="tilt_down"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="tilt_down"] img {
+	._simpleSlider_ li.anim_tilt_down._current_ img {
 		animation: kenburns_tilt_down 9s ease-out forwards;
 	}
 
@@ -581,60 +565,44 @@
 		}
 	}
 
-	/* 演出指定クラス / data-animation属性 (ul全体または各liに付与して切り替え可能) */
+	/* 演出指定クラス (ul全体または各liに付与して切り替え可能) */
 	._simpleSlider_.anim_zoom_in ._current_ img,
-	._simpleSlider_ li.anim_zoom_in._current_ img,
-	._simpleSlider_[data-animation="zoom_in"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="zoom_in"] img {
+	._simpleSlider_ li.anim_zoom_in._current_ img {
 		animation: kenburns_zoom_in 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_zoom_out ._current_ img,
-	._simpleSlider_ li.anim_zoom_out._current_ img,
-	._simpleSlider_[data-animation="zoom_out"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="zoom_out"] img {
+	._simpleSlider_ li.anim_zoom_out._current_ img {
 		animation: kenburns_zoom_out 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_pan_right ._current_ img,
-	._simpleSlider_ li.anim_pan_right._current_ img,
-	._simpleSlider_[data-animation="pan_right"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="pan_right"] img {
+	._simpleSlider_ li.anim_pan_right._current_ img {
 		animation: kenburns_pan_right 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_pan_left ._current_ img,
-	._simpleSlider_ li.anim_pan_left._current_ img,
-	._simpleSlider_[data-animation="pan_left"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="pan_left"] img {
+	._simpleSlider_ li.anim_pan_left._current_ img {
 		animation: kenburns_pan_left 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_pan_up ._current_ img,
-	._simpleSlider_ li.anim_pan_up._current_ img,
-	._simpleSlider_[data-animation="pan_up"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="pan_up"] img {
+	._simpleSlider_ li.anim_pan_up._current_ img {
 		animation: kenburns_pan_up 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_pan_down ._current_ img,
-	._simpleSlider_ li.anim_pan_down._current_ img,
-	._simpleSlider_[data-animation="pan_down"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="pan_down"] img {
+	._simpleSlider_ li.anim_pan_down._current_ img {
 		animation: kenburns_pan_down 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_tilt_up ._current_ img,
-	._simpleSlider_ li.anim_tilt_up._current_ img,
-	._simpleSlider_[data-animation="tilt_up"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="tilt_up"] img {
+	._simpleSlider_ li.anim_tilt_up._current_ img {
 		animation: kenburns_tilt_up 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_tilt_down ._current_ img,
-	._simpleSlider_ li.anim_tilt_down._current_ img,
-	._simpleSlider_[data-animation="tilt_down"] ._current_ img,
-	._simpleSlider_ li._current_[data-animation="tilt_down"] img {
+	._simpleSlider_ li.anim_tilt_down._current_ img {
 		animation: kenburns_tilt_down 9s ease-out forwards;
 	}
 
