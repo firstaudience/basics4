@@ -34,17 +34,6 @@
         width: auto;
     }
 
-    #hero ._simpleSlider_ ._next_ {
-        transform: scale(1.3, 1.3);
-        z-index: 3;
-        opacity: 0;
-    }
-
-    #hero #slide1 {
-        height: 130% !important;
-        transform: translateX(-15%) !important;
-    }
-
 }
 
 /*==================== desktop ====================*/
@@ -75,16 +64,6 @@
         /*------ ここまで 3ヶ所の比率・サイズ合わせ ------*/
         height: auto;
         width: 100%;
-    }
-
-    #hero ._simpleSlider_ ._next_ {
-        transform: scale(1.3, 1.3);
-        z-index: 3;
-        opacity: 0;
-    }
-
-    #hero #slide1 {
-        transform: translateY(5%) !important;
     }
 
 }
