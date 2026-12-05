@@ -1,0 +1,569 @@
+@charset "utf-8";
+
+/* リセット ================================================== */
+
+html {
+    /* 基準文字サイズ SP & Other（スマホ縦/375px基準で16px相当） */
+    font-size: 4.2667vw;
+}
+
+/* 2. タブレット・PCでの拡張・上書き */
+@media all and (min-width: 600px) {
+    html {
+        /* 基準文字サイズ PC（タブレット・PC/768px以上はブラウザ標準の16pxに戻す） */
+        font-size: 100%;
+    }
+}
+
+h1, h2 {
+    line-height: 1.5;
+    font-feature-settings: "pkna";
+}
+
+p,ul,ol,dl,blockquote,h3,h4,h5,h6 {
+    line-height: 1.75;
+    font-feature-settings: "pkna";
+}
+
+body {
+	margin: 0;
+	padding: 0;
+    font-family: "Noto Sans JP", sans-serif;
+    color: var(--c_base_font);
+}
+
+img {
+    vertical-align: bottom;
+}
+
+
+a {
+	text-decoration: none;
+	transition: color .2s ease-out;
+}
+
+a img { border-style: none; }
+
+
+/* 変数 ================================================== */
+:root {
+    /* 命名規則: 値の識別子(色ならcolorの頭文字c)を先頭につける
+        [ + 使用領域(注意ならnotice)]
+        + bgなど識別子
+    */
+
+    --fz_small: .625rem;
+    --fz_menu: .875rem;
+    --fz_std: 1rem;
+    --fz_large: 1.5rem;
+    --fz_double: 2rem;
+
+    --ls_wide: .1em;
+
+    --w_desktop_minw: 900px; /* Desktop画面でのページの最小幅 */
+    --w_desktop_maxw: 1200px; /* Desktop画面でのページの最小幅 */
+
+    --h-mb_header: 4rem;
+
+	--c_header_bg: #774343;
+	--c_header_bg_lighter: #885a5a;
+	--c_header_bg_dark: #581f1f;
+	--c_overlay_bg: rgba(0, 0, 0, 0.707);
+	--c_article_bg: #fff;
+    --c_bg_pale: #f7f7f7;
+    --c_border_newtral: #ccc;
+    --c_basefont: #000;
+    --c_link: #42a6e4;
+    --c_hov: #2295d8;
+    --c_link_bg: #42a6e4;
+    --c_hov_bg: #2295d8;
+    
+    --c_note_font : #94caae;
+    --c_note_bg : #94caae;
+    --c_comment : #996da2;
+    --c_comment_bg : #996da2;
+    --c_notice : #ff6060;;
+    --c_notice_bg : #ff6060;
+    --c_recommend : #ff9560;
+    --c_recommend_bg : #ff9560;
+    --c_arrival : #f1a20e;
+    --c_arrival_bg : #f1a20e;
+    --c_available : #3fbc0e;
+    --c_available_bg : #3fbc0e;
+    --c_disabled : #777777;
+    --c_disabled_bg : #777777;
+    --c_safety : #1ba01b;
+    --c_safety_bg : #1ba01b;
+}
+
+/*==================== all device screen ====================*/
+
+.legend {
+    margin: 1em;
+    padding: 0 1em;
+    border: solid 1px var(--c_border_newtral);
+    background: var(--c_bkc_pale);
+}
+
+.legend {
+    font-size: var(--fz_small);
+}
+
+[data-blueprint="1"] {
+    border: dotted 1px blue;
+}
+[data-blueprint="2"] {
+    border: solid 1px red;
+}
+[data-blueprint="3"] {
+    border: solid 1px green;
+}
+
+.legend [data-blueprint="1"],
+.legend [data-blueprint="2"],
+.legend [data-blueprint="3"] {
+    display: inline-block;
+}
+
+
+/*==================== mobile ====================*/
+@media all and (max-width: 599px) {
+
+    main {
+        background: var(--c_bg_pale);
+    }
+
+    .base_frame {
+        margin: 0 auto;
+    }
+
+    .sidebar_left section:has(~ aside) {
+        grid-column: 2 / 5;
+    }
+
+    
+    /*-------------------- mobile 局所的パーツ --------------------*/
+
+    body {
+        padding-top: var(--h-mb_header);
+    }
+
+    header {
+        position: fixed;
+        z-index: 100;
+        top: 0;
+        width: 100vw;
+        height: var(--h-mb_header);
+        overflow: hidden;
+        background: var(--c_overlay_bg);
+    }
+
+    header * {
+        color: #fff;
+    }
+
+    /*---------- ハンバーガーメニューUI ----------*/
+
+    header [for="gmenu_on"] {
+        position: absolute;
+        top: 0;
+        right: var(--fz_small);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: var(--h-mb_header);
+        font-size: var(--fz_menu);
+        cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+    }
+
+    /* 通常時：真ん中の線（span） */
+    header [for="gmenu_on"] span {
+        position: relative;
+        display: inline-block;
+        width: 1.4rem;
+        height: 2px;
+        background-color: currentColor;
+        border-radius: 2px;
+        transition: background-color 0.2s ease;
+    }
+
+    /* 通常時：上下の線（::before / ::after） */
+    header [for="gmenu_on"] span::before,
+    header [for="gmenu_on"] span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: currentColor;
+        border-radius: 2px;
+        transition: transform 0.25s ease, top 0.25s ease;
+    }
+
+    /* 上の線・下の線の初期位置（中央線から ±0.5rem） */
+    header [for="gmenu_on"] span::before {
+        top: -0.5rem;
+    }
+
+    header [for="gmenu_on"] span::after {
+        top: 0.5rem;
+    }
+
+    /* チェック時（展開中）：真ん中の線を透明にして消す */
+    #gmenu_on:checked ~ [for="gmenu_on"] span {
+        background-color: transparent;
+    }
+
+    /* チェック時：上の線を中央へ移動して 45度回転 */
+    #gmenu_on:checked ~ [for="gmenu_on"] span::before {
+        top: 0;
+        transform: rotate(45deg);
+    }
+
+    /* チェック時：下の線を中央へ移動して -45度回転 */
+    #gmenu_on:checked ~ [for="gmenu_on"] span::after {
+        top: 0;
+        transform: rotate(-45deg);
+    }
+
+    #gmenu_on {
+        position: absolute;
+        left: -100vw;
+    }
+
+    #gmenu_on:checked ~ .base_frame .gmenu {
+        display: block;
+    }
+
+    header:has(#gmenu_on:checked) {
+        position: fixed;
+        inset: 0;
+        touch-action: none; /* ← スワイプによるスクロール自体を無効化 */
+        height: 100lvh;
+    }
+
+    html:has(#menu-toggle:checked),
+    body:has(#menu-toggle:checked) {
+        width: 100vw;
+        overflow: hidden; /* スクロール位置を保ったままスクロールを禁止 */
+    }
+    
+    header .base_frame {
+        display: flex;
+        flex-direction: column;
+        background: var(--c_header_bg);
+    }
+
+    header .site_name {
+        display: flex;
+        align-items: center;
+        margin: 0;
+        padding: 0 var(--fz_small);
+        min-height: var(--h-mb_header);
+        font-size: var(--fz_large);
+    }
+
+    .gmenu { /* 初期状態 */
+        display: none;
+        height: calc(100lvh - var(--h-mb_header));
+        overflow: scroll;
+    }
+
+    .gmenu ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+    }
+
+    .gmenu > ul {
+        border-bottom: 1px solid var(--c_header_bg_dark);
+    }
+
+    .gmenu li {
+        position: relative;
+        overflow: hidden;
+        margin: 0;
+        border-top: 1px solid var(--c_header_bg_dark);
+    }
+
+    .gmenu li input.toggle_submenu {
+        position: absolute;
+        left: -100vw;
+    }
+
+    .gmenu li a {
+        display: block;
+        padding: var(--fz_small);
+    }
+
+    .gmenu li:has(input.toggle_submenu) {
+        display: grid;
+        grid-template-columns: 1fr 2.8rem;
+        column-gap: .8rem;
+    }
+
+    .gmenu input.toggle_submenu ~ a {
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+    }
+
+    .gmenu input.toggle_submenu ~ ul {
+        display: none;
+        grid-column: 1 / 3;
+        grid-row: 2 / 3;
+        padding-left: var(--fz_double);
+    }
+
+    .gmenu input.toggle_submenu:checked ~ ul {
+        display: block;
+    }
+
+    .gmenu [for*="submenu"] {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        position: relative;
+        display: flex;
+        align-items: center;
+        border-left: 1px solid var(--c_header_bg_dark);
+    }
+
+    .gmenu [for*="submenu"]::before,
+    .gmenu [for*="submenu"]::after {
+        content: "";
+        position: absolute;
+        right: var(--fz_small);
+        width: 1.4rem;
+        height: 2px;
+        background-color: currentColor;
+        border-radius: 2px;
+        transition: transform 0.25s ease, top 0.25s ease;
+    }
+
+    .gmenu [for*="submenu"]::after {
+        transform: rotate(-90deg);
+        transition: transform 0.25s ease, top 0.25s ease;
+    }
+
+    .gmenu input.toggle_submenu:checked ~ [for*="submenu"]::after {
+        transform: rotate(0deg);
+    }
+
+    #hero {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: calc(100lvh - 15rem);
+    }
+
+	#hero ul._simpleSlider_ li {
+        height: 100%;
+	}
+
+	#hero ul._simpleSlider_ img {
+        height: 100% !important;
+		width: auto;
+	}
+
+	#hero ._simpleSlider_ ._next_ {
+		transform: scale(1.3, 1.3);
+		z-index: 3;
+		opacity: 0;
+	}
+
+    #hero #slide1 {
+        height: 130% !important;
+        transform: translateX(-15%) !important;
+    }
+
+}
+
+/*==================== desktop ====================*/
+@media all and (min-width: 600px) {
+
+    main {
+        min-width: var(--w_desktop_minw);
+        background: var(--c_bg_pale);
+    }
+
+    .base_frame {
+        width: clamp(var(--w_desktop_minw), 100%, var(--w_desktop_maxw));
+        margin: 0 auto;
+    }
+
+    section:has(~ aside) .base_frame {
+        width: auto;
+    }
+
+    .has_sidebar .crane {
+        width: clamp(var(--w_desktop_minw), 100%, var(--w_desktop_maxw));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 25%);
+    }
+
+    .sidebar_left section:has(~ aside) {
+        grid-column: 2 / 5;
+    }
+
+    /* sibling-count()のフォールバック2027中削除予定 */
+    .sidebar_left aside { grid-row: 1 / 2; }
+    .sidebar_left :has(> section:nth-of-type(2):last-of-type) > aside { grid-row: 1 / span 2; }
+    .sidebar_left :has(> section:nth-of-type(3):last-of-type) > aside { grid-row: 1 / span 3; }
+    .sidebar_left :has(> section:nth-of-type(4):last-of-type) > aside { grid-row: 1 / span 4; }
+    .sidebar_left :has(> section:nth-of-type(5):last-of-type) > aside { grid-row: 1 / span 5; }
+
+    .sidebar_left .crane > aside {
+        grid-column: 1 / 2;
+        grid-row: 1 / span sibling-count();
+    }
+
+    .sidebar_right section:has(~ aside) {
+        grid-column: 1 / 4;
+    }
+
+    /* sibling-count()のフォールバック2027中削除予定 */
+    .sidebar_right aside { grid-row: 1 / 2; }
+    .sidebar_right :has(> section:nth-of-type(2):last-of-type) > aside { grid-row: 1 / span 2; }
+    .sidebar_right :has(> section:nth-of-type(3):last-of-type) > aside { grid-row: 1 / span 3; }
+    .sidebar_right :has(> section:nth-of-type(4):last-of-type) > aside { grid-row: 1 / span 4; }
+    .sidebar_right :has(> section:nth-of-type(5):last-of-type) > aside { grid-row: 1 / span 5; }
+
+    .sidebar_right .crane > aside {
+        grid-column: 4 / 5;
+        grid-row: 1 / span sibling-count();
+    }
+
+    
+    /*-------------------- desktop 局所的パーツ --------------------*/
+    
+    header {
+        position: sticky;
+        z-index: 100;
+        top: 0;
+        background: var(--c_header_bg);
+    }
+
+    header * {
+        color: #fff;
+    }
+
+    header [for="gmenu_on"] {
+        display: none;
+    }
+
+    input#gmenu_on {
+        display: none;
+    }
+    
+    header .base_frame {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header .site_name {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin: 0 0 0 var(--fz_small);
+        font-size: var(--fz_large);
+        letter-spacing: var(--ls_wide);
+        line-height: 1;
+    }
+
+    .gmenu > ul {
+        list-style: none;
+        display: flex;
+        justify-content: flex-end;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-size: var(--fz_menu);
+    }
+
+    .gmenu li {
+        position: relative;
+        margin: 0;
+        border-left: 1px solid var(--c_header_bg_dark);
+        line-height: 1.5;
+    }
+
+    .gmenu li:hover {
+        background: var(--c_header_bg_lighter);
+    }
+
+    .gmenu li input.toggle_submenu {
+        display: none;
+    }
+
+    .gmenu input.toggle_submenu ~ ul {
+        display: none;
+        list-style: none;
+        position: absolute;
+        top: 100%;
+        width: 120%;
+        padding: 0;
+        background: var(--c_header_bg);
+    }
+
+    .gmenu li:hover input.toggle_submenu ~ ul {
+        display: block;
+    }
+
+    .gmenu li li {
+        border-bottom: 1px solid var(--c_header_bg_dark);
+    }
+
+    .gmenu li a {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: var(--fz_small);
+        height: 100%;
+    }
+
+
+    #hero {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: calc(100lvh - 16rem);
+    }
+
+    #hero ul._simpleSlider_ {
+		/*------ 3ヶ所の比率・サイズ合わせ ここから ここから ------*/
+		min-height: 680px;
+		height: calc(100vw * 960 / 1440); /* 可変幅に対して画像と同比率分の高さ */
+		max-height: calc(100vh - 50px);
+		/*------ ここまで 3ヶ所の比率・サイズ合わせ ここから ------*/
+	}
+
+	#hero ul._simpleSlider_ img {
+		/*------ 3ヶ所の比率・サイズ合わせ ここから ここから ------*/
+		min-height: 680px;
+		min-width: 1020px;
+		/*------ ここまで 3ヶ所の比率・サイズ合わせ ここから ------*/
+		height: auto;
+		width: 100%;
+	}
+
+	#hero ._simpleSlider_ ._next_ {
+		transform: scale(1.3, 1.3);
+		z-index: 3;
+		opacity: 0;
+	}
+
+    #hero #slide1 {
+        transform: translateY(5%) !important;
+    }
+
+}
