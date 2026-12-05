@@ -1,67 +1,10 @@
 @charset "utf-8";
 
-/* ==========================================================================
-   Utility Classes (Display Control)
-   ._  : SP非表示 (PCのみ表示: 600px以上)
-   .__ : PC非表示 (SPのみ表示: 599px以下)
-   ========================================================================== */
-/* PC表示時: .__ を非表示 (600px以上) */
-@media screen and (min-width: 600px) {
-  .__ {
-    display: none !important;
-  }
-}
-
-/* SP表示時: ._ を非表示 (599px以下) */
-@media screen and (max-width: 599px) {
-  ._ {
-    display: none !important;
-  }
-}
-
-/* リセット ================================================== */
-
-html {
-    /* 基準文字サイズ SP & Other（スマホ縦/375px基準で16px相当） */
-    font-size: 4.2667vw;
-}
-
-/* 2. タブレット・PCでの拡張・上書き */
-@media all and (min-width: 600px) {
-    html {
-        /* 基準文字サイズ PC（タブレット・PC/768px以上はブラウザ標準の16pxに戻す） */
-        font-size: 100%;
-    }
-}
-
-h1, h2 {
-    line-height: 1.5;
-    font-feature-settings: "pkna";
-}
-
-p,ul,ol,dl,blockquote,h3,h4,h5,h6 {
-    line-height: 1.75;
-    font-feature-settings: "pkna";
-}
-
+/* 土台リセット（レイアウト骨格に関わる最小限のみ。要素デザインは b4_elements.css へ集約） */
 body {
-	margin: 0;
-	padding: 0;
-    font-family: "Noto Sans JP", sans-serif;
-    color: var(--c_base_font);
+    margin: 0;
+    padding: 0;
 }
-
-img {
-    vertical-align: bottom;
-}
-
-
-a {
-	text-decoration: none;
-	transition: color .2s ease-out;
-}
-
-a img { border-style: none; }
 
 
 /* 変数 ================================================== */
@@ -71,24 +14,30 @@ a img { border-style: none; }
         + bgなど識別子
     */
 
+    --fz_ruby: .56rem;
     --fz_small: .625rem;
+    --fz_sub: .75rem;
+    --fz_brief: .875rem;
     --fz_menu: .875rem;
     --fz_std: 1rem;
+    --fz_medium: 1.25rem;
     --fz_large: 1.5rem;
     --fz_double: 2rem;
 
     --ls_wide: .1em;
 
-    --w_desktop_minw: 900px; /* Desktop画面でのページの最小幅 */
-    --w_desktop_maxw: 1200px; /* Desktop画面でのページの最大幅 */
+    --w_desktop_minw: 900px;
+    /* Desktop画面でのページの最小幅 */
+    --w_desktop_maxw: 1200px;
+    /* Desktop画面でのページの最大幅 */
 
     --h_mb_header: 4rem;
 
-	--c_header_bg: #774343;
-	--c_header_bg_lighter: #885a5a;
-	--c_header_bg_dark: #581f1f;
-	--c_overlay_bg: rgba(0, 0, 0, 0.707);
-	--c_article_bg: #fff;
+    --c_header_bg: #774343;
+    --c_header_bg_lighter: #885a5a;
+    --c_header_bg_dark: #581f1f;
+    --c_overlay_bg: rgba(0, 0, 0, 0.707);
+    --c_article_bg: #fff;
     --c_bg_pale: #f7f7f7;
     --c_border_neutral: #ccc;
     --c_base_font: #000;
@@ -96,23 +45,23 @@ a img { border-style: none; }
     --c_hov: #2295d8;
     --c_link_bg: #42a6e4;
     --c_hov_bg: #2295d8;
-    
-    --c_note_font : #94caae;
-    --c_note_bg : #94caae;
-    --c_comment : #996da2;
-    --c_comment_bg : #996da2;
-    --c_notice : #ff6060;
-    --c_notice_bg : #ff6060;
-    --c_recommend : #ff9560;
-    --c_recommend_bg : #ff9560;
-    --c_arrival : #f1a20e;
-    --c_arrival_bg : #f1a20e;
-    --c_available : #3fbc0e;
-    --c_available_bg : #3fbc0e;
-    --c_disabled : #777777;
-    --c_disabled_bg : #777777;
-    --c_safety : #1ba01b;
-    --c_safety_bg : #1ba01b;
+
+    --c_note: #94caae;
+    --c_note_bg: #94caae;
+    --c_comment: #996da2;
+    --c_comment_bg: #996da2;
+    --c_notice: #ff6060;
+    --c_notice_bg: #ff6060;
+    --c_recommend: #ff9560;
+    --c_recommend_bg: #ff9560;
+    --c_arrival: #f1a20e;
+    --c_arrival_bg: #f1a20e;
+    --c_available: #3fbc0e;
+    --c_available_bg: #3fbc0e;
+    --c_disabled: #777777;
+    --c_disabled_bg: #777777;
+    --c_safety: #1ba01b;
+    --c_safety_bg: #1ba01b;
 }
 
 /*==================== all device screen ====================*/
@@ -128,9 +77,11 @@ a img { border-style: none; }
 [data-blueprint="1"] {
     border: dotted 1px blue;
 }
+
 [data-blueprint="2"] {
     border: solid 1px red;
 }
+
 [data-blueprint="3"] {
     border: solid 1px green;
 }
@@ -185,7 +136,7 @@ a img { border-style: none; }
         height: var(--h_mb_header);
         font-size: var(--fz_menu);
         cursor: pointer;
-		-webkit-tap-highlight-color: transparent;
+        -webkit-tap-highlight-color: transparent;
     }
 
     /* 通常時：真ん中の線（span） */
@@ -222,18 +173,18 @@ a img { border-style: none; }
     }
 
     /* チェック時（展開中）：真ん中の線を透明にして消す */
-    #gmenu_on:checked ~ [for="gmenu_on"] span {
+    #gmenu_on:checked~[for="gmenu_on"] span {
         background-color: transparent;
     }
 
     /* チェック時：上の線を中央へ移動して 45度回転 */
-    #gmenu_on:checked ~ [for="gmenu_on"] span::before {
+    #gmenu_on:checked~[for="gmenu_on"] span::before {
         top: 0;
         transform: rotate(45deg);
     }
 
     /* チェック時：下の線を中央へ移動して -45度回転 */
-    #gmenu_on:checked ~ [for="gmenu_on"] span::after {
+    #gmenu_on:checked~[for="gmenu_on"] span::after {
         top: 0;
         transform: rotate(-45deg);
     }
@@ -243,23 +194,25 @@ a img { border-style: none; }
         left: -100vw;
     }
 
-    #gmenu_on:checked ~ .base_frame .gmenu {
+    #gmenu_on:checked~.base_frame .gmenu {
         display: block;
     }
 
     header:has(#gmenu_on:checked) {
         position: fixed;
         inset: 0;
-        touch-action: none; /* ← スワイプによるスクロール自体を無効化 */
+        touch-action: none;
+        /* ← スワイプによるスクロール自体を無効化 */
         height: 100lvh;
     }
 
     html:has(#gmenu_on:checked),
     body:has(#gmenu_on:checked) {
         width: 100vw;
-        overflow: hidden; /* スクロール位置を保ったままスクロールを禁止 */
+        overflow: hidden;
+        /* スクロール位置を保ったままスクロールを禁止 */
     }
-    
+
     header .base_frame {
         display: flex;
         flex-direction: column;
@@ -275,7 +228,8 @@ a img { border-style: none; }
         font-size: var(--fz_large);
     }
 
-    .gmenu { /* 初期状態 */
+    .gmenu {
+        /* 初期状態 */
         display: none;
         height: calc(100lvh - var(--h_mb_header));
         overflow: scroll;
@@ -289,7 +243,7 @@ a img { border-style: none; }
         padding: 0;
     }
 
-    .gmenu > ul {
+    .gmenu>ul {
         border-bottom: 1px solid var(--c_header_bg_dark);
     }
 
@@ -316,19 +270,19 @@ a img { border-style: none; }
         column-gap: .8rem;
     }
 
-    .gmenu input.toggle_submenu ~ a {
+    .gmenu input.toggle_submenu~a {
         grid-column: 1 / 2;
         grid-row: 1 / 2;
     }
 
-    .gmenu input.toggle_submenu ~ ul {
+    .gmenu input.toggle_submenu~ul {
         display: none;
         grid-column: 1 / 3;
         grid-row: 2 / 3;
         padding-left: var(--fz_double);
     }
 
-    .gmenu input.toggle_submenu:checked ~ ul {
+    .gmenu input.toggle_submenu:checked~ul {
         display: block;
     }
 
@@ -358,7 +312,7 @@ a img { border-style: none; }
         transition: transform 0.25s ease, top 0.25s ease;
     }
 
-    .gmenu input.toggle_submenu:checked ~ [for*="submenu"]::after {
+    .gmenu input.toggle_submenu:checked~[for*="submenu"]::after {
         transform: rotate(0deg);
     }
 
@@ -393,13 +347,27 @@ a img { border-style: none; }
     }
 
     /* sibling-count()のフォールバック2027中削除予定 */
-    .sidebar_left aside { grid-row: 1 / 2; }
-    .sidebar_left :has(> section:nth-of-type(2):last-of-type) > aside { grid-row: 1 / span 2; }
-    .sidebar_left :has(> section:nth-of-type(3):last-of-type) > aside { grid-row: 1 / span 3; }
-    .sidebar_left :has(> section:nth-of-type(4):last-of-type) > aside { grid-row: 1 / span 4; }
-    .sidebar_left :has(> section:nth-of-type(5):last-of-type) > aside { grid-row: 1 / span 5; }
+    .sidebar_left aside {
+        grid-row: 1 / 2;
+    }
 
-    .sidebar_left .crane > aside {
+    .sidebar_left :has(> section:nth-of-type(2):last-of-type)>aside {
+        grid-row: 1 / span 2;
+    }
+
+    .sidebar_left :has(> section:nth-of-type(3):last-of-type)>aside {
+        grid-row: 1 / span 3;
+    }
+
+    .sidebar_left :has(> section:nth-of-type(4):last-of-type)>aside {
+        grid-row: 1 / span 4;
+    }
+
+    .sidebar_left :has(> section:nth-of-type(5):last-of-type)>aside {
+        grid-row: 1 / span 5;
+    }
+
+    .sidebar_left .crane>aside {
         grid-column: 1 / 2;
         grid-row: 1 / span sibling-count();
     }
@@ -409,20 +377,34 @@ a img { border-style: none; }
     }
 
     /* sibling-count()のフォールバック2027中削除予定 */
-    .sidebar_right aside { grid-row: 1 / 2; }
-    .sidebar_right :has(> section:nth-of-type(2):last-of-type) > aside { grid-row: 1 / span 2; }
-    .sidebar_right :has(> section:nth-of-type(3):last-of-type) > aside { grid-row: 1 / span 3; }
-    .sidebar_right :has(> section:nth-of-type(4):last-of-type) > aside { grid-row: 1 / span 4; }
-    .sidebar_right :has(> section:nth-of-type(5):last-of-type) > aside { grid-row: 1 / span 5; }
+    .sidebar_right aside {
+        grid-row: 1 / 2;
+    }
 
-    .sidebar_right .crane > aside {
+    .sidebar_right :has(> section:nth-of-type(2):last-of-type)>aside {
+        grid-row: 1 / span 2;
+    }
+
+    .sidebar_right :has(> section:nth-of-type(3):last-of-type)>aside {
+        grid-row: 1 / span 3;
+    }
+
+    .sidebar_right :has(> section:nth-of-type(4):last-of-type)>aside {
+        grid-row: 1 / span 4;
+    }
+
+    .sidebar_right :has(> section:nth-of-type(5):last-of-type)>aside {
+        grid-row: 1 / span 5;
+    }
+
+    .sidebar_right .crane>aside {
         grid-column: 4 / 5;
         grid-row: 1 / span sibling-count();
     }
 
-    
+
     /*-------------------- desktop 局所的パーツ --------------------*/
-    
+
     header {
         position: sticky;
         z-index: 100;
@@ -441,7 +423,7 @@ a img { border-style: none; }
     input#gmenu_on {
         display: none;
     }
-    
+
     header .base_frame {
         display: flex;
         justify-content: space-between;
@@ -459,7 +441,7 @@ a img { border-style: none; }
         line-height: 1;
     }
 
-    .gmenu > ul {
+    .gmenu>ul {
         list-style: none;
         display: flex;
         justify-content: flex-end;
@@ -484,7 +466,7 @@ a img { border-style: none; }
         display: none;
     }
 
-    .gmenu input.toggle_submenu ~ ul {
+    .gmenu input.toggle_submenu~ul {
         display: none;
         list-style: none;
         position: absolute;
@@ -494,7 +476,7 @@ a img { border-style: none; }
         background: var(--c_header_bg);
     }
 
-    .gmenu li:hover input.toggle_submenu ~ ul {
+    .gmenu li:hover input.toggle_submenu~ul {
         display: block;
     }
 

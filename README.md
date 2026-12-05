@@ -16,13 +16,16 @@
 ```text
 /
 ├── _str/                         # フレームワーク層（共通骨格・パーツ）
-│   ├── b4_structure.css          # サイト基本骨格・CSS変数・ユーティリティ
+│   ├── b4_elements.css           # HTML要素リセット・タイポグラフィ・ヘルパークラス
+│   ├── b4_structure.css          # サイト基本骨格・CSS変数
 │   ├── b4_part_hero.css          # ヒーローエリアパーツ（CSS）
+│   ├── b4_part_include.js        # 外部HTMLパーツ読み込み（JS）
 │   ├── b4_part_simpleSlider.css  # スライダーパーツ（CSS）
 │   ├── b4_part_simpleSlider.js   # スライダーパーツ（JS）
 │   ├── b4_que.js                 # パーツ初期化エントリーポイント
 │   └── images/                   # フレームワーク共通素材
 ├── _site/                        # サイト固有層（案件ごとの設定・上書き）
+│   ├── common.html               # 共通パーツ（header / footer 等）
 │   └── site.css                  # テーマ変数上書き・ページ固有スタイル（JS等もここへ配置）
 ├── demo_images/                  # デモ用画像
 ├── .agents/

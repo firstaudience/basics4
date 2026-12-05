@@ -10,7 +10,15 @@ const basicUIInit = () => {
     // 他の b4_part_〇〇.js の初期化もここに並べていけます
 };
 
-// DOM構築完了イベントで発火（非同期パーツ読み込み後に呼ぶ場合はそちらから basicUIInit() を実行）
-document.addEventListener('DOMContentLoaded', () => {
+// DOM構築完了イベントで発火（外部HTMLパーツの読み込み完了後にも再初期化）
+document.addEventListener('DOMContentLoaded', async () => {
     basicUIInit();
+
+    if (window.B4 && typeof window.B4.include === 'function') {
+        const includeElements = document.querySelectorAll('._include_');
+        if (includeElements.length > 0) {
+            await window.B4.include(includeElements);
+            basicUIInit();
+        }
+    }
 });

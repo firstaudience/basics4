@@ -1,186 +1,72 @@
 <!DOCTYPE html>
 <html lang="ja">
-	<head>
-		<meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-    
-        <link rel="shortcut icon" href="/favicon.png" />
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-        
-        <link rel="stylesheet" href="/_str/b4_structure.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 
-        <link rel="stylesheet" href="/_str/b4_part_simpleSlider.css">
-        <link rel="stylesheet" href="/_str/b4_part_hero.css">
-        <script src="/_str/b4_part_simpleSlider.js" defer></script>
-        <script src="/_str/b4_que.js" defer></script>
+    <link rel="shortcut icon" href="/favicon.png" />
 
-        <link rel="stylesheet" href="/_site/site.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 
-        <!--
+    <link rel="stylesheet" href="/_str/b4_elements.css">
+    <link rel="stylesheet" href="/_str/b4_elements.css">
+    <link rel="stylesheet" href="/_str/b4_structure.css">
+
+    <link rel="stylesheet" href="/_str/b4_part_simpleSlider.css">
+    <link rel="stylesheet" href="/_str/b4_part_hero.css">
+    <script src="/_str/b4_part_include.js" defer></script>
+    <script src="/_str/b4_part_simpleSlider.js" defer></script>
+    <script src="/_str/b4_que.js" defer></script>
+
+    <link rel="stylesheet" href="/_site/site.css">
+
+    <!--
         <meta property="og:url" content="$URL">
         <meta property="og:type" content="website">
         <meta property="og:image" content="$thumbnail_uri">
         <meta property="og:title" content="$title">
         <meta property="og:description" content="$description">
         -->
-    
-        <title>Basics 4</title>
-        <meta name="description" content="">
-        <meta name="keywords" content="">
-	</head>
-	<body>
 
-        <section class="hero" data-blueprint="1">
-            <ul class="_simpleSlider_" data-slider_delay="5000">
-              <li class="anim_zoom_in"><img src="/demo_images/slide1.jpg" alt=""></li>
-              <li class="anim_zoom_out"><img src="/demo_images/slide2.jpg" alt=""></li>
-              <li class="anim_pan_right"><img src="/demo_images/slide3.jpg" alt=""></li>
-              <li class="anim_pan_left"><img src="/demo_images/slide1.jpg" alt=""></li>
-              <li class="anim_pan_up"><img src="/demo_images/slide2.jpg" alt=""></li>
-              <li class="anim_pan_down"><img src="/demo_images/slide3.jpg" alt=""></li>
-              <li class="anim_tilt_up"><img src="/demo_images/slide1.jpg" alt=""></li>
-              <li class="anim_tilt_down"><img src="/demo_images/slide2.jpg" alt=""></li>
-            </ul>
-        </section>
-        
-        <header>
-            <input type="checkbox" name="gmenu_on" id="gmenu_on">
-            <label for="gmenu_on">MENU<span></span></label>
-            <div class="base_frame">
-                <p class="site_name"><strong>Basics 4</strong></p>
-                <nav class="gmenu">
-                    <ul>
-                        <li><a href="">メニュー1（単）</a></li>
-                        <li><input class="toggle_submenu" type="checkbox" name="submenu_2_open" id="submenu_2_open">
-                            <label for="submenu_2_open"></label>
-                            <a href="">メニュー2（親）</a>
-                            <ul>
-                                <li><a href="">サブメニュー2-1</a></li>
-                                <li><a href="">サブメニュー2-2</a></li>
-                                <li><a href="">サブメニュー2-3</a></li>
-                                <li><a href="">サブメニュー2-4</a></li>
-                                <li><a href="">サブメニュー2-5</a></li>
-                            </ul>
-                        </li>
-                        <li><input class="toggle_submenu" type="checkbox" name="submenu_3_open" id="submenu_3_open">
-                            <label for="submenu_3_open"></label>
-                            <a href="">メニュー3（親）</a>
-                            <ul>
-                                <li><a href="">サブメニュー3-1</a></li>
-                                <li><a href="">サブメニュー3-2</a></li>
-                                <li><a href="">サブメニュー3-3</a></li>
-                                <li><a href="">サブメニュー3-4</a></li>
-                                <li><a href="">サブメニュー3-5</a></li>
-                            </ul></li>
-                        <li><a href="">メニュー4（単）</a></li>
-                        <li><a href="">メニュー5（単）</a></li>
-                        <li><a href="">メニュー6（単）<br>改行する場合</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </header>
+    <title>Basics 4</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+</head>
 
-        <h2>メイン部分の基本レイアウト</h2>
+<body>
 
-        <div class="legend">
-            <h3>摘要</h3>
-            <ul>
-                <li><span data-blueprint="1">section, aside</span></li>
-                <li><span data-blueprint="2">.base_frame</span></li>
-                <li><span data-blueprint="3">main</span></li>
-            </ul>
+    <section class="hero" data-blueprint="1">
+        <ul class="_simpleSlider_" data-slider_delay="5000">
+            <li class="anim_zoom_in"><img src="/demo_images/slide1.jpg" alt=""></li>
+            <li class="anim_zoom_out"><img src="/demo_images/slide2.jpg" alt=""></li>
+            <li class="anim_pan_right"><img src="/demo_images/slide3.jpg" alt=""></li>
+            <li class="anim_pan_left"><img src="/demo_images/slide1.jpg" alt=""></li>
+            <li class="anim_pan_up"><img src="/demo_images/slide2.jpg" alt=""></li>
+            <li class="anim_pan_down"><img src="/demo_images/slide3.jpg" alt=""></li>
+            <li class="anim_tilt_up"><img src="/demo_images/slide1.jpg" alt=""></li>
+            <li class="anim_tilt_down"><img src="/demo_images/slide2.jpg" alt=""></li>
+        </ul>
+    </section>
+
+    <header class="_include_" data-include_src="/_site/common.html?ver=20261205#site_header"></header>
+
+    <main>
+        <div class="crane">
+            <section id="sec110">
+                <div class="base_frame">
+                    <article>
+                        <p>作成中...</p>
+                    </article>
+                </div>
+            </section>
         </div>
+    </main>
 
-        <h3>サイドバー無し</h3>
-        <main data-blueprint="3">
-            <div class="crane">
-                <section id="sec110" data-blueprint="1">
-                    <div class="base_frame" data-blueprint="2">
-                        <article>
-                            main - 1st section<br>ブロックを配置できます
-                        </article>
-                    </div>
-                </section>
-                <section id="sec120" data-blueprint="1">
-                    <div class="base_frame" data-blueprint="2">
-                        <article>
-                            main - 2nd section<br>ブロックを配置できます
-                        </article>
-                    </div>
-                </section>
-            </div>
-        </main>
-        <h3>サイドバー有り（左）</h3>
-        <main class="has_sidebar sidebar_left" data-blueprint="3">
-            <div class="crane">
-                <section id="sec210" data-blueprint="1">
-                    <div class="base_frame" data-blueprint="2">
-                        <article>
-                            main - 1st section<br>ブロックを配置できます
-                        </article>
-                    </div>
-                </section>
-                <section id="sec220" data-blueprint="1">
-                    <div class="base_frame" data-blueprint="2">
-                        <article>
-                            main - 2nd section<br>ブロックを配置できます
-                        </article>
-                    </div>
-                </section>
-                <aside data-blueprint="1">
-                    サイドバー<br>ブロックを配置できます
-                </aside>
-            </div>
-        </main>
-        <h3>サイドバー有り（右）</h3>
-        <main class="has_sidebar sidebar_right" data-blueprint="3">
-            <div class="crane">
-                <section id="sec310" data-blueprint="1">
-                    <div class="base_frame" data-blueprint="2">
-                        <article>
-                            main - 1st section<br>ブロックを配置できます
-                        </article>
-                    </div>
-                </section>
-                <section id="sec320" data-blueprint="1">
-                    <div class="base_frame" data-blueprint="2">
-                        <article>
-                            main - 2nd section<br>ブロックを配置できます
-                        </article>
-                    </div>
-                </section>
-                <section id="sec330" data-blueprint="1">
-                    <div class="base_frame" data-blueprint="2">
-                        <article>
-                            main - 3rd section<br>ブロックを配置できます
-                        </article>
-                    </div>
-                </section>
-                <section id="sec340" data-blueprint="1">
-                    <div class="base_frame" data-blueprint="2">
-                        <article>
-                            main - 4th section<br>ブロックを配置できます
-                        </article>
-                    </div>
-                </section>
-                <section id="sec350" data-blueprint="1">
-                    <div class="base_frame" data-blueprint="2">
-                        <article>
-                            main - 5th section<br>ブロックを配置できます
-                        </article>
-                    </div>
-                </section>
-                <aside data-blueprint="1">
-                    サイドバー<br>ブロックを配置できます
-                </aside>
-            </div>
-        </main>
-        
-        <div class="screen_footer">
+    <footer class="_include_" data-include_src="/_site/common.html?ver=20261205#site_footer"></footer>
 
-        </div>
-	</body>
+</body>
+
 </html>

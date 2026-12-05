@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+
+    <link rel="shortcut icon" href="/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/_str/b4_elements.css">
+    <link rel="stylesheet" href="/_str/b4_structure.css">
+
+    <link rel="stylesheet" href="/_str/b4_part_simpleSlider.css">
+    <link rel="stylesheet" href="/_str/b4_part_hero.css">
+    <script src="/_str/b4_part_include.js" defer></script>
+    <script src="/_str/b4_part_simpleSlider.js" defer></script>
+    <script src="/_str/b4_que.js" defer></script>
+
+    <link rel="stylesheet" href="/_site/site.css">
+
+    <!--
+        <meta property="og:url" content="$URL">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="$thumbnail_uri">
+        <meta property="og:title" content="$title">
+        <meta property="og:description" content="$description">
+        -->
+
+    <title>Basics 4</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+</head>
+
+<body>
+    <header class="_include_" data-include_src="/_site/common.html?ver=20261205#site_header"></header>
+
+    <main>
+        <div class="crane">
+            <section id="sec110">
+                <div class="base_frame">
+                    <article>
+                        <h1>ページ外枠のパターン</h1>
+
+                        <h2>メイン部分の基本レイアウト</h2>
+
+                        <div class="legend">
+                            <h3>摘要</h3>
+                            <ul>
+                                <li><span data-blueprint="1">section, aside</span></li>
+                                <li><span data-blueprint="2">.base_frame</span></li>
+                                <li><span data-blueprint="3">main</span></li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <h3>サイドバー無し</h3>
+    <main data-blueprint="3">
+        <div class="crane">
+            <section id="sec110" data-blueprint="1">
+                <div class="base_frame" data-blueprint="2">
+                    <article>
+                        main - 1st section<br>ブロックを配置できます
+                    </article>
+                </div>
+            </section>
+            <section id="sec120" data-blueprint="1">
+                <div class="base_frame" data-blueprint="2">
+                    <article>
+                        main - 2nd section<br>ブロックを配置できます
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+    <h3>サイドバー有り（左）</h3>
+    <main class="has_sidebar sidebar_left" data-blueprint="3">
+        <div class="crane">
+            <section id="sec210" data-blueprint="1">
+                <div class="base_frame" data-blueprint="2">
+                    <article>
+                        main - 1st section<br>ブロックを配置できます
+                    </article>
+                </div>
+            </section>
+            <section id="sec220" data-blueprint="1">
+                <div class="base_frame" data-blueprint="2">
+                    <article>
+                        main - 2nd section<br>ブロックを配置できます
+                    </article>
+                </div>
+            </section>
+            <aside data-blueprint="1">
+                サイドバー<br>ブロックを配置できます
+            </aside>
+        </div>
+    </main>
+    <h3>サイドバー有り（右）</h3>
+    <main class="has_sidebar sidebar_right" data-blueprint="3">
+        <div class="crane">
+            <section id="sec310" data-blueprint="1">
+                <div class="base_frame" data-blueprint="2">
+                    <article>
+                        main - 1st section<br>ブロックを配置できます
+                    </article>
+                </div>
+            </section>
+            <section id="sec320" data-blueprint="1">
+                <div class="base_frame" data-blueprint="2">
+                    <article>
+                        main - 2nd section<br>ブロックを配置できます
+                    </article>
+                </div>
+            </section>
+            <section id="sec330" data-blueprint="1">
+                <div class="base_frame" data-blueprint="2">
+                    <article>
+                        main - 3rd section<br>ブロックを配置できます
+                    </article>
+                </div>
+            </section>
+            <section id="sec340" data-blueprint="1">
+                <div class="base_frame" data-blueprint="2">
+                    <article>
+                        main - 4th section<br>ブロックを配置できます
+                    </article>
+                </div>
+            </section>
+            <section id="sec350" data-blueprint="1">
+                <div class="base_frame" data-blueprint="2">
+                    <article>
+                        main - 5th section<br>ブロックを配置できます
+                    </article>
+                </div>
+            </section>
+            <aside data-blueprint="1">
+                サイドバー<br>ブロックを配置できます
+            </aside>
+        </div>
+    </main>
+
+    <footer class="_include_" data-include_src="/_site/common.html?ver=20261205#site_footer"></footer>
+
+</body>
+
+</html>
