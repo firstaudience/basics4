@@ -37,7 +37,8 @@ body {
     --c_header_bg_lighter: #885a5a;
     --c_header_bg_dark: #581f1f;
     --c_overlay_bg: rgba(0, 0, 0, 0.707);
-    --c_article_bg: #fff;
+    --c_balloon_bg: rgba(0, 0, 0, 0.23);
+    --c_article_bg: #ffffff;
     --c_bg_pale: #f7f7f7;
     --c_border_neutral: #ccc;
     --c_base_font: #000;
@@ -75,15 +76,15 @@ body {
 }
 
 [data-blueprint="1"] {
-    border: dotted 1px blue;
+    border: dotted 1px #b2b2b2;
 }
 
 [data-blueprint="2"] {
-    border: solid 1px red;
+    border: solid 1px #42a6e4;
 }
 
 [data-blueprint="3"] {
-    border: solid 1px green;
+    border: dotted 1px #42a6e4;
 }
 
 .legend [data-blueprint="1"],
@@ -97,12 +98,19 @@ body {
 @media all and (max-width: 599px) {
 
     main {
-        padding: var(--fz_double) 0;
+    }
+
+    section {
+        display: flow-root;
         background: var(--c_bg_pale);
     }
 
     .base_frame {
-        margin: 0 auto;
+        margin: 0 var(--fz_brief);
+    }
+    
+    .base_frame_wide {
+        padding: 0 var(--fz_brief);
     }
 
     /*-------------------- mobile 局所的パーツ --------------------*/
@@ -217,6 +225,7 @@ body {
     header .base_frame {
         display: flex;
         flex-direction: column;
+        margin: 0;
         background: var(--c_header_bg);
     }
 
@@ -317,20 +326,33 @@ body {
         transform: rotate(0deg);
     }
 
+    footer .base_frame {
+        box-sizing: border-box;
+        width: 100%;
+        padding: var(--fz_small);
+    }
+
 }
 
 /*==================== desktop ====================*/
 @media all and (min-width: 600px) {
 
     main {
-        padding: var(--fz_double) 0;
         min-width: var(--w_desktop_minw);
+    }
+
+    section {
+        display: flow-root;
         background: var(--c_bg_pale);
     }
 
     .base_frame {
         width: clamp(var(--w_desktop_minw), 100%, var(--w_desktop_maxw));
         margin: 0 auto;
+    }
+
+    .base_frame_wide {
+        padding: 0 1.2vw;
     }
 
     section:has(~ aside) .base_frame {
@@ -429,6 +451,7 @@ body {
     header .base_frame {
         display: flex;
         justify-content: space-between;
+        width: 100%;
         align-items: center;
     }
 
@@ -493,6 +516,12 @@ body {
         justify-content: center;
         padding: var(--fz_small);
         height: 100%;
+    }
+
+    footer .base_frame {
+        box-sizing: border-box;
+        width: 100%;
+        padding: var(--fz_small);
     }
 
 }

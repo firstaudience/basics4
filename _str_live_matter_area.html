@@ -38,30 +38,32 @@
 <body>
     <header class="_include_" data-include_src="/_site/common.html?ver=20261205#site_header"></header>
 
-    <div class="base_frame">
-        <h1>ページ外枠のパターン</h1>
-        <div class="legend">
-            <h3 class="margin_vside_none">摘要</h3>
-            <ul>
-                <li><span data-blueprint="1">section, aside</span></li>
-                <li><span data-blueprint="2">.base_frame</span></li>
-                <li><span data-blueprint="3">main</span></li>
-            </ul>
+    <main>
+        <div class="base_frame">
+            <h1>ページ外枠のパターン</h1>
+            <div class="legend">
+                <h3 class="margin_vside_none">摘要</h3>
+                <ul>
+                    <li><span data-blueprint="1">main</span></li>
+                    <li><span data-blueprint="2">section, aside</span></li>
+                    <li><span data-blueprint="3">.base_frame</span></li>
+                </ul>
+            </div>
         </div>
-    </div>
+    </main>
 
     <h2>サイドバー無し</h2>
-    <main data-blueprint="3">
+    <main data-blueprint="1">
         <div class="crane">
-            <section id="sec110" data-blueprint="1">
-                <div class="base_frame" data-blueprint="2">
+            <section id="sec110" data-blueprint="2">
+                <div class="base_frame" data-blueprint="3">
                     <article>
                         main - 1st section<br>ブロックを配置できます
                     </article>
                 </div>
             </section>
-            <section id="sec120" data-blueprint="1">
-                <div class="base_frame" data-blueprint="2">
+            <section id="sec120" data-blueprint="2">
+                <div class="base_frame" data-blueprint="3">
                     <article>
                         main - 2nd section<br>ブロックを配置できます
                     </article>
@@ -70,66 +72,66 @@
         </div>
     </main>
     <h2>サイドバー有り（左）</h2>
-    <main class="has_sidebar sidebar_left" data-blueprint="3">
+    <main class="has_sidebar sidebar_left" data-blueprint="1">
         <div class="crane">
-            <section id="sec210" data-blueprint="1">
-                <div class="base_frame" data-blueprint="2">
+            <section id="sec210" data-blueprint="2">
+                <div class="base_frame" data-blueprint="3">
                     <article>
                         main - 1st section<br>ブロックを配置できます
                     </article>
                 </div>
             </section>
-            <section id="sec220" data-blueprint="1">
-                <div class="base_frame" data-blueprint="2">
+            <section id="sec220" data-blueprint="2">
+                <div class="base_frame" data-blueprint="3">
                     <article>
                         main - 2nd section<br>ブロックを配置できます
                     </article>
                 </div>
             </section>
-            <aside data-blueprint="1">
+            <aside data-blueprint="2">
                 サイドバー<br>ブロックを配置できます
             </aside>
         </div>
     </main>
     <h2>サイドバー有り（右）</h2>
-    <main class="has_sidebar sidebar_right" data-blueprint="3">
+    <main class="has_sidebar sidebar_right" data-blueprint="1">
         <div class="crane">
-            <section id="sec310" data-blueprint="1">
-                <div class="base_frame" data-blueprint="2">
+            <section id="sec310" data-blueprint="2">
+                <div class="base_frame" data-blueprint="3">
                     <article>
                         main - 1st section<br>ブロックを配置できます
                     </article>
                 </div>
             </section>
-            <section id="sec320" data-blueprint="1">
-                <div class="base_frame" data-blueprint="2">
+            <section id="sec320" data-blueprint="2">
+                <div class="base_frame" data-blueprint="3">
                     <article>
                         main - 2nd section<br>ブロックを配置できます
                     </article>
                 </div>
             </section>
-            <section id="sec330" data-blueprint="1">
-                <div class="base_frame" data-blueprint="2">
+            <section id="sec330" data-blueprint="2">
+                <div class="base_frame" data-blueprint="3">
                     <article>
                         main - 3rd section<br>ブロックを配置できます
                     </article>
                 </div>
             </section>
-            <section id="sec340" data-blueprint="1">
-                <div class="base_frame" data-blueprint="2">
+            <section id="sec340" data-blueprint="2">
+                <div class="base_frame" data-blueprint="3">
                     <article>
                         main - 4th section<br>ブロックを配置できます
                     </article>
                 </div>
             </section>
-            <section id="sec350" data-blueprint="1">
-                <div class="base_frame" data-blueprint="2">
+            <section id="sec350" data-blueprint="2">
+                <div class="base_frame" data-blueprint="3">
                     <article>
                         main - 5th section<br>ブロックを配置できます
                     </article>
                 </div>
             </section>
-            <aside data-blueprint="1">
+            <aside data-blueprint="2">
                 サイドバー<br>ブロックを配置できます
             </aside>
         </div>

@@ -18,9 +18,117 @@
 /*==================== mobile ====================*/
 @media all and (max-width: 599px) {
 
+    .home .hero {
+        position: relative;
+    }
+
+    .home .hero .balloon_fixed {
+        position: absolute;
+        z-index: 50;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-sizing: border-box;
+        width: 80vw;
+        padding: var(--fz_double);
+        background: var(--c_balloon_bg);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #fff;
+    }
+
+    .home .hero .balloon_fixed p {
+        font-size: var(--fz_brief);
+    }
+
+    .home .pickup_thumbs {
+        list-style: none;
+        margin: var(--fz_std) 0;
+        padding: 0;
+        width: 100%;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--fz_small);
+    }
+
+    .home .pickup_thumbs li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .home .pickup_thumbs a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 35vw;
+        overflow: hidden;
+    }
+
+    .home .pickup_thumbs img {
+        width: 120%;
+        height: auto;
+    }
+
 }
 
 /*==================== desktop ====================*/
 @media all and (min-width: 600px) {
+
+    .home .hero {
+        position: relative;
+    }
+
+    .home .hero .balloon_fixed {
+        position: absolute;
+        z-index: 50;
+        bottom: 3rem;
+        left: 3rem;
+        box-sizing: border-box;
+        width: 28rem;
+        padding: 4rem 4rem;
+        background: var(--c_balloon_bg);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #fff;
+    }
+
+    .home .hero .balloon_fixed p {
+        font-size: var(--fz_brief);
+        line-height: 2;
+    }
+    
+    .home .pickup_thumbs {
+        list-style: none;
+        margin: var(--fz_std) 0;
+        padding: 0;
+        width: 100%;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: var(--fz_std);
+    }
+
+    .home .pickup_thumbs li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .home .pickup_thumbs a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 12vw;
+        overflow: hidden;
+    }
+
+    .home .pickup_thumbs img {
+        width: 120%;
+        height: auto;
+    }
 
 }

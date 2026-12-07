@@ -352,7 +352,7 @@ h1,
 .h1 {
     font-size: var(--fz_double);
     line-height: 1.5;
-    margin: 0 0 1.166em 0;
+    margin: var(--fz_double) 0 1.166em 0;
     /* 下マージン標準テキスト1.5行分 */
 }
 
@@ -509,6 +509,22 @@ table.stripe tr:nth-child(2n+1) td {
 
 /* mobile only */
 @media all and (max-width: 599px) {
+  
+	._x_scroll_area {
+	  position: relative;
+	  width: 100%;
+	  overflow-x: scroll;
+	}
+  
+	._x_scroll_area th:first-child {
+	  position: sticky;
+	  left: 0;
+	}
+  
+	._x_scroll_area caption {
+	  text-align: left;
+	}
+
 
     table.pair,
     table.pair thead,
