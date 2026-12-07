@@ -18,11 +18,13 @@ body {
     --fz_small: .625rem;
     --fz_sub: .75rem;
     --fz_brief: .875rem;
-    --fz_menu: .875rem;
-    --fz_std: 1rem;
-    --fz_medium: 1.25rem;
+    --fz_medium: 1rem;
+    --fz_larger: 1.25rem;
     --fz_large: 1.5rem;
     --fz_double: 2rem;
+
+    --fz_menu_min: .875rem;
+    --fz_menu_max: 1rem;
 
     --ls_wide: .1em;
 
@@ -68,11 +70,14 @@ body {
 /*==================== all device screen ====================*/
 
 .legend {
-    margin: 1em;
-    padding: 0 1em;
-    border: solid 1px var(--c_border_neutral);
-    background: var(--c_bg_pale);
+    margin: 1.75rem;
+    padding: .875rem 1rem;
     font-size: var(--fz_small);
+}
+
+.legend h3 {
+    font-weight: normal;
+    font-size: var(--fz_brief);
 }
 
 [data-blueprint="1"] {
@@ -98,6 +103,7 @@ body {
 @media all and (max-width: 599px) {
 
     main {
+        padding-top: 5vw;
     }
 
     section {
@@ -138,12 +144,12 @@ body {
     header [for="gmenu_on"] {
         position: absolute;
         top: 0;
-        right: var(--fz_small);
+        right: var(--fz_brief);
         display: flex;
         align-items: center;
         gap: 0.5rem;
         height: var(--h_mb_header);
-        font-size: var(--fz_menu);
+        font-size: var(--fz_menu_min);
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
     }
@@ -233,7 +239,7 @@ body {
         display: flex;
         align-items: center;
         margin: 0;
-        padding: 0 var(--fz_small);
+        padding: 0 var(--fz_brief);
         min-height: var(--h_mb_header);
         font-size: var(--fz_large);
     }
@@ -326,18 +332,13 @@ body {
         transform: rotate(0deg);
     }
 
-    footer .base_frame {
-        box-sizing: border-box;
-        width: 100%;
-        padding: var(--fz_small);
-    }
-
 }
 
 /*==================== desktop ====================*/
 @media all and (min-width: 600px) {
 
     main {
+        padding: 3.5rem 0;
         min-width: var(--w_desktop_minw);
     }
 
@@ -352,7 +353,7 @@ body {
     }
 
     .base_frame_wide {
-        padding: 0 1.2vw;
+        padding: 0 max(var(--fz_small), 1.5vw);
     }
 
     section:has(~ aside) .base_frame {
@@ -460,7 +461,7 @@ body {
         display: flex;
         flex-direction: column;
         justify-content: center;
-        margin: 0 0 0 var(--fz_small);
+        margin: 0 0 0 max(var(--fz_small), 1.5vw);
         font-size: var(--fz_large);
         letter-spacing: var(--ls_wide);
         line-height: 1;
@@ -473,7 +474,7 @@ body {
         height: 100%;
         margin: 0;
         padding: 0;
-        font-size: var(--fz_menu);
+        font-size: var(--fz_menu_min);
     }
 
     .gmenu li {
@@ -514,14 +515,12 @@ body {
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding: var(--fz_small);
+        padding: var(--fz_small) max(var(--fz_small), 1vw);
         height: 100%;
     }
 
-    footer .base_frame {
-        box-sizing: border-box;
-        width: 100%;
-        padding: var(--fz_small);
+    .gmenu > ul > li > a {
+        padding: min(1vw, var(--fz_medium)) max(var(--fz_small), 1.5vw);
     }
 
 }

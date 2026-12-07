@@ -352,7 +352,7 @@ h1,
 .h1 {
     font-size: var(--fz_double);
     line-height: 1.5;
-    margin: var(--fz_double) 0 1.166em 0;
+    margin: 0 0 1.166em 0;
     /* 下マージン標準テキスト1.5行分 */
 }
 
@@ -365,7 +365,7 @@ h5+p {
 
 h2,
 .h2 {
-    font-size: var(--fz_double);
+    font-size: var(--fz_large);
     line-height: 1.5;
     margin: 1.75em 0 0.875em 0;
     /* 標準テキスト行高の倍数 */
@@ -385,7 +385,7 @@ h2,
 
 h3,
 .h3 {
-    font-size: var(--fz_medium);
+    font-size: var(--fz_larger);
     line-height: 1.5;
     margin: 1.75em 0 1.4em 0;
 }
@@ -393,7 +393,7 @@ h3,
 .text_small h3,
 h4,
 .h4 {
-    font-size: var(--fz_std);
+    font-size: var(--fz_medium);
     line-height: 1.75;
     /* 行高は標準テキストと同じ */
     margin: 1.75em 0 1.4em 0;
@@ -402,7 +402,7 @@ h4,
 .text_small h4,
 h5,
 .h5 {
-    font-size: var(--fz_std);
+    font-size: var(--fz_medium);
     line-height: 1.75;
     /* 行高は標準テキストと同じ */
     margin: 1.75em 0 1.4em 0;
@@ -820,7 +820,7 @@ ul.decimal_leading_zero {
 
 figure.float_left,
 img.float_left {
-    margin: .875rem 1rem .25rem 0;
+    margin: .5rem .625rem .25rem 0;
 }
 
 .float_right {
@@ -829,7 +829,7 @@ img.float_left {
 
 figure.float_right,
 img.float_right {
-    margin: .875rem 0 .25rem 1rem;
+    margin: .5rem 0 .25rem .625rem;
 }
 
 .clear_left {
@@ -852,7 +852,7 @@ img.float_right {
 
     figure._float_left,
     img._float_left {
-        margin: .875rem 1rem .25rem 0;
+        margin: .5rem .625rem .25rem 0;
     }
 
     ._float_right {
@@ -861,7 +861,7 @@ img.float_right {
 
     figure._float_right,
     img._float_right {
-        margin: .875rem 0 .25rem 1rem;
+        margin: .5rem 0 .25rem .625rem;
     }
 
     ._clear_left {
@@ -885,7 +885,7 @@ img.float_right {
 
     figure.__float_left,
     img.__float_left {
-        margin: .875rem 1rem .25rem 0;
+        margin: .5rem .625rem .25rem 0;
     }
 
     .__float_right {
@@ -894,7 +894,7 @@ img.float_right {
 
     figure.__float_right,
     img.__float_right {
-        margin: .875rem 0 .25rem 1rem;
+        margin: .5rem 0 .25rem .625rem;
     }
 
     .__clear_left {

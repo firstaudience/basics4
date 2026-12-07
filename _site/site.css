@@ -18,6 +18,10 @@
 /*==================== mobile ====================*/
 @media all and (max-width: 599px) {
 
+    .home main {
+        padding: 0;
+    }
+
     .home .hero {
         position: relative;
     }
@@ -43,7 +47,7 @@
 
     .home .pickup_thumbs {
         list-style: none;
-        margin: var(--fz_std) 0;
+        margin: var(--fz_medium) 0;
         padding: 0;
         width: 100%;
         box-sizing: border-box;
@@ -77,6 +81,10 @@
 /*==================== desktop ====================*/
 @media all and (min-width: 600px) {
 
+    .home main {
+        padding: 0;
+    }
+
     .home .hero {
         position: relative;
     }
@@ -102,13 +110,13 @@
     
     .home .pickup_thumbs {
         list-style: none;
-        margin: var(--fz_std) 0;
+        margin: var(--fz_medium) 0;
         padding: 0;
         width: 100%;
         box-sizing: border-box;
         display: grid;
         grid-template-columns: repeat(5, 1fr);
-        gap: var(--fz_std);
+        gap: max(var(--fz_small), 1.5vw);
     }
 
     .home .pickup_thumbs li {
