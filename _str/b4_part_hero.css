@@ -37,6 +37,7 @@
     .hero ul._simpleSlider_ img {
         height: 100% !important;
         width: auto;
+        transform: translateX(-30vw);
     }
 
     @keyframes hero_parallax {
