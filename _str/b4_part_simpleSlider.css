@@ -222,24 +222,6 @@
 		}
 	}
 
-	@keyframes kenburns_pan_up {
-		0% {
-			transform: scale(1.15) translate(0, 2.5%);
-		}
-		100% {
-			transform: scale(1.15) translate(0, -2.5%);
-		}
-	}
-
-	@keyframes kenburns_pan_down {
-		0% {
-			transform: scale(1.15) translate(0, -2.5%);
-		}
-		100% {
-			transform: scale(1.15) translate(0, 2.5%);
-		}
-	}
-
 	/* カメラのチルトアップ (下から上へ見上げる表現: 足元から屋根・空へ視線が上昇) */
 	@keyframes kenburns_tilt_up {
 		0% {
@@ -261,27 +243,27 @@
 	}
 
 	/* 共通フェード制御（anim_* 単体指定で 1.8s クロスフェード＋退場時の余韻維持） */
-	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down) li,
-	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down) {
+	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down) li,
+	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down) {
 		opacity: 0;
 	}
 
-	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down) li._next_,
-	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down)._next_ {
+	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down) li._next_,
+	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down)._next_ {
 		z-index: 3;
 		opacity: 0;
 		transition: none;
 	}
 
-	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down) li._current_,
-	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down)._current_ {
+	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down) li._current_,
+	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down)._current_ {
 		z-index: 2;
 		opacity: 1;
 		transition: opacity 1.8s ease-in-out 0s;
 	}
 
-	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down) li._waiting_,
-	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down)._waiting_ {
+	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down) li._waiting_,
+	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down)._waiting_ {
 		z-index: 1;
 		opacity: 0;
 		transition: opacity 0s linear 1.8s;
@@ -306,16 +288,6 @@
 	._simpleSlider_.anim_pan_left :is(._current_, ._waiting_) img,
 	._simpleSlider_ li.anim_pan_left:is(._current_, ._waiting_) img {
 		animation: kenburns_pan_left 9s ease-out forwards;
-	}
-
-	._simpleSlider_.anim_pan_up :is(._current_, ._waiting_) img,
-	._simpleSlider_ li.anim_pan_up:is(._current_, ._waiting_) img {
-		animation: kenburns_pan_up 9s ease-out forwards;
-	}
-
-	._simpleSlider_.anim_pan_down :is(._current_, ._waiting_) img,
-	._simpleSlider_ li.anim_pan_down:is(._current_, ._waiting_) img {
-		animation: kenburns_pan_down 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_tilt_up :is(._current_, ._waiting_) img,
@@ -554,24 +526,6 @@
 		}
 	}
 
-	@keyframes kenburns_pan_up {
-		0% {
-			transform: scale(1.15) translate(0, 2.5%);
-		}
-		100% {
-			transform: scale(1.15) translate(0, -2.5%);
-		}
-	}
-
-	@keyframes kenburns_pan_down {
-		0% {
-			transform: scale(1.15) translate(0, -2.5%);
-		}
-		100% {
-			transform: scale(1.15) translate(0, 2.5%);
-		}
-	}
-
 	/* カメラのチルトアップ (下から上へ見上げる表現: 足元から屋根・空へ視線が上昇) */
 	@keyframes kenburns_tilt_up {
 		0% {
@@ -593,27 +547,27 @@
 	}
 
 	/* 共通フェード制御（anim_* 単体指定で 1.8s クロスフェード＋退場時の余韻維持） */
-	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down) li,
-	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down) {
+	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down) li,
+	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down) {
 		opacity: 0;
 	}
 
-	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down) li._next_,
-	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down)._next_ {
+	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down) li._next_,
+	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down)._next_ {
 		z-index: 3;
 		opacity: 0;
 		transition: none;
 	}
 
-	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down) li._current_,
-	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down)._current_ {
+	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down) li._current_,
+	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down)._current_ {
 		z-index: 2;
 		opacity: 1;
 		transition: opacity 1.8s ease-in-out 0s;
 	}
 
-	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down) li._waiting_,
-	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_pan_up, .anim_pan_down, .anim_tilt_up, .anim_tilt_down)._waiting_ {
+	._simpleSlider_:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down) li._waiting_,
+	._simpleSlider_ li:is(.anim_zoom_in, .anim_zoom_out, .anim_pan_right, .anim_pan_left, .anim_tilt_up, .anim_tilt_down)._waiting_ {
 		z-index: 1;
 		opacity: 0;
 		transition: opacity 0s linear 1.8s;
@@ -638,16 +592,6 @@
 	._simpleSlider_.anim_pan_left :is(._current_, ._waiting_) img,
 	._simpleSlider_ li.anim_pan_left:is(._current_, ._waiting_) img {
 		animation: kenburns_pan_left 9s ease-out forwards;
-	}
-
-	._simpleSlider_.anim_pan_up :is(._current_, ._waiting_) img,
-	._simpleSlider_ li.anim_pan_up:is(._current_, ._waiting_) img {
-		animation: kenburns_pan_up 9s ease-out forwards;
-	}
-
-	._simpleSlider_.anim_pan_down :is(._current_, ._waiting_) img,
-	._simpleSlider_ li.anim_pan_down:is(._current_, ._waiting_) img {
-		animation: kenburns_pan_down 9s ease-out forwards;
 	}
 
 	._simpleSlider_.anim_tilt_up :is(._current_, ._waiting_) img,
