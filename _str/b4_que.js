@@ -1,9 +1,20 @@
-const basicUIInit = () => {
+const deferredTasks = [];
+
+const basicUIInit = (options = {}) => {
+    const deferStart = Boolean(options.deferStart);
+
     // パーツ関数が読み込まれているか確認してから実行（対象要素があるページだけ動作）
     if (window.B4 && typeof window.B4.simpleSlider === 'function') {
         const sliderElements = document.querySelectorAll('._simpleSlider_');
         if (sliderElements.length > 0) {
-            window.B4.simpleSlider(sliderElements);
+            const instances = window.B4.simpleSlider(sliderElements, {
+                autoStart: !deferStart
+            });
+            if (deferStart && Array.isArray(instances)) {
+                instances.forEach((instance) => {
+                    deferredTasks.push(() => instance.start());
+                });
+            }
         }
     }
 
@@ -12,7 +23,12 @@ const basicUIInit = () => {
 
 // DOM構築完了イベントで発火（外部HTMLパーツの読み込み完了後にも再初期化）
 document.addEventListener('DOMContentLoaded', async () => {
-    basicUIInit();
+    const loaderElements = (window.B4 && typeof window.B4.screenLoader === 'function')
+        ? document.querySelectorAll('._screenLoader_')
+        : [];
+    const hasLoader = loaderElements.length > 0;
+
+    basicUIInit({ deferStart: hasLoader });
 
     let includePromise = Promise.resolve();
     if (window.B4 && typeof window.B4.include === 'function') {
@@ -22,13 +38,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    if (window.B4 && typeof window.B4.screenLoader === 'function') {
-        const loaderElements = document.querySelectorAll('._screenLoader_');
-        if (loaderElements.length > 0) {
-            window.B4.screenLoader(loaderElements, { readyPromise: includePromise });
-        }
-    }
+    const loaderReadyPromise = hasLoader
+        ? window.B4.screenLoader(loaderElements, { readyPromise: includePromise })
+        : Promise.resolve();
 
     await includePromise;
-    basicUIInit();
+    basicUIInit({ deferStart: hasLoader });
+
+    if (hasLoader && deferredTasks.length > 0) {
+        await loaderReadyPromise;
+        while (deferredTasks.length > 0) {
+            const startTask = deferredTasks.shift();
+            startTask();
+        }
+    }
 });

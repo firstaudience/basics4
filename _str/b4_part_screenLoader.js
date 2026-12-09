@@ -2,6 +2,8 @@
    Screen Loader Part (b4_part_screenLoader.js)
    - ページ全体の画像読み込み（window load）および共通パーツ挿入（B4.include）の
      完了後にローディング画面（._screenLoader_）をフェードアウトして削除します。
+   - 戻り値として、フェードアウト開始時に解決（resolve）する Promise を返します。
+     他パーツ（スライダー等）に直接依存せず、b4_que.js 側で必要に応じて待機できます。
 
    [HTML 記述例]
    <div class="_screenLoader_"></div>
@@ -28,7 +30,7 @@ window.B4.screenLoader = function (target, options = {}) {
         ? Array.from(document.querySelectorAll(target))
         : (target instanceof Element ? [target] : Array.from(target || []));
 
-    if (loaders.length === 0) return;
+    if (loaders.length === 0) return Promise.resolve();
 
     const parseNumberAttr = (rawValue, fallback) => {
         if (rawValue === undefined || rawValue === '') return fallback;
@@ -58,64 +60,74 @@ window.B4.screenLoader = function (target, options = {}) {
         }
     };
 
-    loaders.forEach((el) => {
+    const dismissPromises = loaders.map((el) => {
         // 二重初期化の防止
-        if (el.dataset.loaderInitialized === 'true') return;
+        if (el.dataset.loaderInitialized === 'true') return Promise.resolve();
         el.dataset.loaderInitialized = 'true';
 
         const fadeDuration = parseNumberAttr(el.dataset.loader_fade, 300);
         const minDuration = parseNumberAttr(el.dataset.loader_min, 0);
         const timeoutDuration = parseNumberAttr(el.dataset.loader_timeout, 8000);
 
-        let isDismissed = false;
+        return new Promise((resolveDismissStart) => {
+            let isDismissed = false;
 
-        const removeElement = () => {
-            if (!el.isConnected) return;
-            el.remove();
-            scrollToHashIfPresent();
-        };
-
-        const dismiss = () => {
-            if (isDismissed || !el.isConnected) return;
-            isDismissed = true;
-
-            if (fadeDuration === 0) {
-                el.classList.add('_hiding_');
-                removeElement();
-                return;
-            }
-
-            el.style.transition = `opacity ${fadeDuration}ms ease`;
-            void el.offsetHeight; // 強制リフロー
-            el.classList.add('_hiding_');
-
-            el.addEventListener('transitionend', removeElement, { once: true });
-            window.setTimeout(removeElement, fadeDuration + 50);
-        };
-
-        const timeoutPromise = new Promise((resolve) => {
-            window.setTimeout(resolve, timeoutDuration);
-        });
-
-        Promise.race([
-            Promise.all([windowLoadPromise, externalReadyPromise]),
-            timeoutPromise
-        ]).then(() => {
-            const elapsed = window.performance ? window.performance.now() : minDuration;
-            const remainingMinWait = Math.max(0, minDuration - elapsed);
-
-            if (remainingMinWait > 0) {
-                window.setTimeout(dismiss, remainingMinWait);
-            } else {
-                dismiss();
-            }
-        });
-
-        // ブラウザバック（bfcache 復帰）時にローダーが残らないようにする安全策
-        window.addEventListener('pageshow', (event) => {
-            if (event.persisted && el.isConnected) {
+            const removeElement = () => {
+                if (!el.isConnected) return;
                 el.remove();
-            }
+                scrollToHashIfPresent();
+            };
+
+            const dismiss = () => {
+                if (isDismissed) return;
+                isDismissed = true;
+                resolveDismissStart();
+
+                if (!el.isConnected) return;
+
+                if (fadeDuration === 0) {
+                    el.classList.add('_hiding_');
+                    removeElement();
+                    return;
+                }
+
+                el.style.transition = `opacity ${fadeDuration}ms ease`;
+                void el.offsetHeight; // 強制リフロー
+                el.classList.add('_hiding_');
+
+                el.addEventListener('transitionend', removeElement, { once: true });
+                window.setTimeout(removeElement, fadeDuration + 50);
+            };
+
+            const timeoutPromise = new Promise((resolve) => {
+                window.setTimeout(resolve, timeoutDuration);
+            });
+
+            Promise.race([
+                Promise.all([windowLoadPromise, externalReadyPromise]),
+                timeoutPromise
+            ]).then(() => {
+                const elapsed = window.performance ? window.performance.now() : minDuration;
+                const remainingMinWait = Math.max(0, minDuration - elapsed);
+
+                if (remainingMinWait > 0) {
+                    window.setTimeout(dismiss, remainingMinWait);
+                } else {
+                    dismiss();
+                }
+            });
+
+            // ブラウザバック（bfcache 復帰）時にローダーが残らないようにする安全策
+            window.addEventListener('pageshow', (event) => {
+                if (event.persisted) {
+                    if (el.isConnected) {
+                        el.remove();
+                    }
+                    resolveDismissStart();
+                }
+            });
         });
     });
+
+    return Promise.all(dismissPromises);
 };

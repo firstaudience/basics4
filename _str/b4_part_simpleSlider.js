@@ -1,11 +1,12 @@
 // 共通の名前空間オブジェクトを準備（すでにあればそれを使う）
 window.B4 = window.B4 || {};
 
-window.B4.simpleSlider = function (target) {
+window.B4.simpleSlider = function (target, options = {}) {
     const wrappers = typeof target === 'string'
         ? document.querySelectorAll(target)
         : (target instanceof Element ? [target] : Array.from(target || []));
 
+    const autoStart = options.autoStart !== false;
     const instances = [];
 
     wrappers.forEach((wrapper) => {
@@ -29,7 +30,11 @@ window.B4.simpleSlider = function (target) {
         let timerLoop = null;
         let isRunning = false;
 
-        // --- 初期化処理 ---
+        // --- 初期化処理（1枚目を表示状態にセット） ---
+        if (!autoStart) {
+            wrapper.classList.add('_paused_');
+        }
+
         pages.forEach((page) => {
             page.style.transition = 'none';
             page.classList.add('_waiting_');
@@ -80,15 +85,19 @@ window.B4.simpleSlider = function (target) {
         const start = () => {
             if (isRunning) return;
             isRunning = true;
+            wrapper.classList.remove('_paused_');
             loop();
         };
 
         const stop = () => {
             isRunning = false;
+            wrapper.classList.add('_paused_');
             clearTimeout(timerLoop);
         };
 
-        start();
+        if (autoStart) {
+            start();
+        }
         instances.push({ element: wrapper, start, stop });
     });
 
