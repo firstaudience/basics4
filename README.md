@@ -21,6 +21,8 @@
 │   ├── b4_layout_frame.css       # 局所レイアウト・カラムパーツ（CSS）
 │   ├── b4_part_hero.css          # ヒーローエリアパーツ（CSS）
 │   ├── b4_part_include.js        # 外部HTMLパーツ読み込み（JS）
+│   ├── b4_part_screenLoader.css  # ローディング画面パーツ（CSS）
+│   ├── b4_part_screenLoader.js   # ローディング画面パーツ（JS）
 │   ├── b4_part_simpleSlider.css  # スライダーパーツ（CSS）
 │   ├── b4_part_simpleSlider.js   # スライダーパーツ（JS）
 │   ├── b4_que.js                 # パーツ初期化エントリーポイント

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 
     <link rel="shortcut icon" href="/favicon.png" />
+    <link rel="preload" href="/favicon.png" as="image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,9 +16,11 @@
     <link rel="stylesheet" href="/_str/b4_structure.css">
     <link rel="stylesheet" href="/_str/b4_layout_frame.css">
 
+    <link rel="stylesheet" href="/_str/b4_part_screenLoader.css">
     <link rel="stylesheet" href="/_str/b4_part_simpleSlider.css">
     <link rel="stylesheet" href="/_str/b4_part_hero.css">
     <script src="/_str/b4_part_include.js" defer></script>
+    <script src="/_str/b4_part_screenLoader.js" defer></script>
     <script src="/_str/b4_part_simpleSlider.js" defer></script>
     <script src="/_str/b4_que.js" defer></script>
 
@@ -37,6 +40,8 @@
 </head>
 
 <body class="home">
+
+    <div class="_screenLoader_" data-loader_min="600"></div>
 
     <section class="hero">
         <div class="balloon_fixed">

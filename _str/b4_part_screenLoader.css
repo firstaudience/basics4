@@ -1,0 +1,64 @@
+@charset "utf-8";
+
+/* ==========================================================================
+   Screen Loader Part (b4_part_screenLoader.css)
+   - 画像等の読み込み完了まで画面全体を覆うローディング画面パーツ（._screenLoader_）
+   - 背景色・アイコン画像・サイズは CSS 変数で案件ごとに /_site/site.css から上書き可能
+   ========================================================================== */
+
+:root {
+    --c_loader_bg: #ffffff;
+    --img_loader: url("/favicon.png");
+    --w_loader_icon: 64px;
+    --h_loader_icon: 64px;
+}
+
+/*==================== mobile ====================*/
+@media all and (max-width: 599px) {
+
+    html:has(._screenLoader_:not(._hiding_)),
+    body:has(._screenLoader_:not(._hiding_)) {
+        overflow: hidden;
+    }
+
+    ._screenLoader_ {
+        position: fixed;
+        z-index: 200;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 1;
+        background: var(--c_loader_bg) var(--img_loader) center center / var(--w_loader_icon) var(--h_loader_icon) no-repeat;
+    }
+
+    ._screenLoader_._hiding_ {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+}
+
+/*==================== desktop ====================*/
+@media all and (min-width: 600px) {
+
+    html:has(._screenLoader_:not(._hiding_)),
+    body:has(._screenLoader_:not(._hiding_)) {
+        overflow: hidden;
+    }
+
+    ._screenLoader_ {
+        position: fixed;
+        z-index: 200;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 1;
+        background: var(--c_loader_bg) var(--img_loader) center center / var(--w_loader_icon) var(--h_loader_icon) no-repeat;
+    }
+
+    ._screenLoader_._hiding_ {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+}

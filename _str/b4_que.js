@@ -14,11 +14,21 @@ const basicUIInit = () => {
 document.addEventListener('DOMContentLoaded', async () => {
     basicUIInit();
 
+    let includePromise = Promise.resolve();
     if (window.B4 && typeof window.B4.include === 'function') {
         const includeElements = document.querySelectorAll('._include_');
         if (includeElements.length > 0) {
-            await window.B4.include(includeElements);
-            basicUIInit();
+            includePromise = window.B4.include(includeElements);
         }
     }
+
+    if (window.B4 && typeof window.B4.screenLoader === 'function') {
+        const loaderElements = document.querySelectorAll('._screenLoader_');
+        if (loaderElements.length > 0) {
+            window.B4.screenLoader(loaderElements, { readyPromise: includePromise });
+        }
+    }
+
+    await includePromise;
+    basicUIInit();
 });
