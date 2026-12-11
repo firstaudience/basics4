@@ -1,3 +1,24 @@
+// タブレット（iPad / Androidタブレット）では PC レイアウト（--w_desktop_maxw）のまま縮小フィット表示する（ピンチズーム可）
+const applyTabletViewport = () => {
+    const ua = navigator.userAgent || '';
+    const isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    const isAndroidTablet = /Android/i.test(ua) && !/Mobile/i.test(ua);
+
+    if (!isIPad && !isAndroidTablet) return;
+
+    const viewportMeta = document.querySelector('meta[name="viewport"]');
+    if (!viewportMeta) return;
+
+    const rawMaxWidth = getComputedStyle(document.documentElement)
+        .getPropertyValue('--w_desktop_maxw')
+        .trim();
+    const targetWidth = Number.parseInt(rawMaxWidth, 10) || 1200;
+
+    viewportMeta.setAttribute('content', `width=${targetWidth}`);
+};
+
+applyTabletViewport();
+
 const deferredTasks = [];
 
 const basicUIInit = (options = {}) => {
