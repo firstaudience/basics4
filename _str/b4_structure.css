@@ -353,8 +353,12 @@ body {
         background: var(--c_bg_pale);
     }
 
-    .base_frame {
+    section .base_frame {
         width: clamp(var(--w_desktop_minw), 100%, var(--w_desktop_maxw));
+        margin: 0 auto;
+    }
+
+    aside .base_frame {
         margin: 0 auto;
     }
 
