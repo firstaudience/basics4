@@ -365,6 +365,7 @@ body {
         padding-right: max(var(--fz_medium), 1.5vw);
     }
 
+    /*
     .sidebar_left .base_frame,
     .sidebar_left .base_frame_wide {
         box-sizing: border-box;
@@ -378,6 +379,7 @@ body {
         padding-left: 0;
         padding-right: max(var(--fz_medium), 1.5vw);
     }
+    */
 
     section:has(~ aside) .base_frame {
         width: auto;
