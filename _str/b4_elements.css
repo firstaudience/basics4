@@ -327,15 +327,6 @@ ul.tight li li:first-child {
     margin-top: .875em;
 }
 
-
-h1,
-.h1 {
-    font-size: var(--fz_double);
-    line-height: 1.5;
-    margin: 0 0 1.166em 0;
-    /* 下マージン標準テキスト1.5行分 */
-}
-
 h2+p,
 h3+p,
 h4+p,
@@ -343,22 +334,42 @@ h5+p {
     margin-top: 0;
 }
 
-h2,
-.h2 {
-    font-size: var(--fz_large);
-    line-height: 1.5;
-    margin: 1.75em 0 0.875em 0;
-    /* 標準テキスト行高の倍数 */
+/* mobile only */
+@media all and (max-width: 599px) {
+    
+    h1,
+    .h1 {
+        font-size: var(--fz_large);
+        line-height: 1.5;
+        margin: 0 0 1.166em 0;
+        /* 下マージン標準テキスト1.5行分 */
+    }
+
+    h2,
+    .h2 {
+        font-size: var(--fz_larger);
+        line-height: 1.5;
+        margin: 1.75em 0 1.166em 0;
+        /* 標準テキスト行高の倍数 */
+    }
 }
 
-/* on mobile */
-@media all and (max-width: 599px) {
+/* desktop only */
+@media all and (min-width: 600px) {
+
+    h1,
+    .h1 {
+        font-size: var(--fz_double);
+        line-height: 1.5;
+        margin: 0 0 1.166em 0;
+        /* 下マージン標準テキスト1.5行分 */
+    }
 
     h2,
     .h2 {
         font-size: var(--fz_large);
         line-height: 1.5;
-        margin: 1.75em 0 1.166em 0;
+        margin: 1.75em 0 0.875em 0;
         /* 標準テキスト行高の倍数 */
     }
 }
