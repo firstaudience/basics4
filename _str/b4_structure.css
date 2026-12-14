@@ -514,6 +514,7 @@ body {
         font-size: var(--fz_large);
         letter-spacing: var(--ls_medium);
         line-height: 1;
+        white-space: nowrap;
     }
 
     .gmenu>ul {
@@ -524,6 +525,11 @@ body {
         margin: 0;
         padding: 0;
         font-size: var(--fz_menu_min);
+    }
+
+    .gmenu>ul>li:nth-last-child(-n+2) input.toggle_submenu~ul {
+        left: auto;
+        right: 0;
     }
 
     .gmenu li {
@@ -543,7 +549,6 @@ body {
     }
 
     .gmenu input.toggle_submenu~ul {
-        display: block;
         list-style: none;
         position: absolute;
         z-index: 2;
