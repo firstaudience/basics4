@@ -115,7 +115,7 @@ body {
     .base_frame {
         margin: 0 var(--fz_brief);
     }
-    
+
     .base_frame_wide {
         padding: 0 var(--fz_brief);
     }
@@ -529,8 +529,8 @@ body {
         z-index: 2;
         left: 0px;
         top: 100%;
-        width: 120%;
         padding: 0;
+        white-space: nowrap;
         background: var(--c_header_bg);
     }
 
@@ -557,7 +557,7 @@ body {
         height: 100%;
     }
 
-    .gmenu > ul > li > a {
+    .gmenu>ul>li>a {
         padding: min(1vw, var(--fz_medium)) max(var(--fz_small), 1.5vw);
     }
 
