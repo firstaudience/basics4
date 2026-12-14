@@ -35,6 +35,7 @@ body {
     /* Desktop画面でのページの最大幅 */
 
     --h_mb_header: 3rem;
+    --h_desktop_header: 3.5rem;
 
     --c_header_bg: #774343;
     --c_header_bg_lighter: #885a5a;
@@ -105,6 +106,10 @@ body {
 
     main {
         padding-top: 5vw;
+    }
+
+    main [id] {
+        scroll-margin-top: calc(var(--h_mb_header) + 2em);
     }
 
     section {
@@ -350,6 +355,10 @@ body {
     main {
         padding: 3.5rem 0;
         min-width: var(--w_desktop_minw);
+    }
+
+    main [id] {
+        scroll-margin-top: calc(var(--h_desktop_header) + 2em);
     }
 
     section {
