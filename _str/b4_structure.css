@@ -540,14 +540,9 @@ body {
         left: 0px;
         top: 100%;
         padding: 0;
+        min-width: 100%;
         white-space: nowrap;
         background: var(--c_header_bg);
-    }
-
-    .gmenu li:nth-last-child(1) .toggle_submenu~ul,
-    .gmenu li:nth-last-child(2) .toggle_submenu~ul {
-        left: unset;
-        right: 0px;
     }
 
     .gmenu li:hover input.toggle_submenu~ul {
