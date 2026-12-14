@@ -956,18 +956,36 @@ small {
     word-break: break-word;
 }
 
+.margin_top_single {
+    margin-top: 1.75em !important;
+}
+
+.margin_bottom_single {
+    margin-bottom: 1.75em !important;
+}
+
+.margin_vside_single {
+    margin-top: 1.75em !important;
+    margin-bottom: 1.75em !important;
+}
+
+.margin_right_single {
+    margin-right: 1em !important;
+}
+
+.margin_left_single {
+    margin-left: 1em !important;
+}
+
 .margin_top_double {
-    /* 標準テキスト行間用・・・見出し等には不適 */
     margin-top: 3.5em !important;
 }
 
 .margin_bottom_double {
-    /* 標準テキスト行間用・・・見出し等には不適 */
     margin-bottom: 3.5em !important;
 }
 
 .margin_vside_double {
-    /* 標準テキスト行間用・・・見出し等には不適 */
     margin-top: 3.5em !important;
     margin-bottom: 3.5em !important;
 }
@@ -1014,18 +1032,36 @@ small {
 /* desktop only */
 @media all and (min-width: 600px) {
 
+    ._margin_top_single {
+    margin-top: 1.75em !important;
+    }
+
+    ._margin_bottom_single {
+        margin-bottom: 1.75em !important;
+    }
+
+    ._margin_vside_single {
+        margin-top: 1.75em !important;
+        margin-bottom: 1.75em !important;
+    }
+
+    ._margin_right_single {
+        margin-right: 1em !important;
+    }
+
+    ._margin_left_single {
+        margin-left: 1em !important;
+    }
+
     ._margin_top_double {
-        /* 標準テキスト行間用・・・見出し等には不適 */
         margin-top: 3.5em !important;
     }
 
     ._margin_bottom_double {
-        /* 標準テキスト行間用・・・見出し等には不適 */
         margin-bottom: 3.5em !important;
     }
 
     ._margin_vside_double {
-        /* 標準テキスト行間用・・・見出し等には不適 */
         margin-top: 3.5em !important;
         margin-bottom: 3.5em !important;
     }
@@ -1074,18 +1110,36 @@ small {
 /* mobile only */
 @media all and (max-width: 599px) {
 
+    .__margin_top_single {
+    margin-top: 1.75em !important;
+    }
+
+    .__margin_bottom_single {
+        margin-bottom: 1.75em !important;
+    }
+
+    .__margin_vside_single {
+        margin-top: 1.75em !important;
+        margin-bottom: 1.75em !important;
+    }
+
+    .__margin_right_single {
+        margin-right: 1em !important;
+    }
+
+    .__margin_left_single {
+        margin-left: 1em !important;
+    }
+
     .__margin_top_double {
-        /* 標準テキスト行間用・・・見出し等には不適 */
         margin-top: 3.5em !important;
     }
 
     .__margin_bottom_double {
-        /* 標準テキスト行間用・・・見出し等には不適 */
         margin-bottom: 3.5em !important;
     }
 
     .__margin_vside_double {
-        /* 標準テキスト行間用・・・見出し等には不適 */
         margin-top: 3.5em !important;
         margin-bottom: 3.5em !important;
     }

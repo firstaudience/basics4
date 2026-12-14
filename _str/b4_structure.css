@@ -116,6 +116,10 @@ body {
         margin: 0 var(--fz_brief);
     }
 
+    .base_frame_measure {
+        padding: 0 var(--fz_brief);
+    }
+
     .base_frame_wide {
         padding: 0 var(--fz_brief);
     }
@@ -359,6 +363,12 @@ body {
     }
 
     aside .base_frame {
+        margin: 0 auto;
+    }
+
+    main .base_frame_measure {
+        min-width: 600px;
+        max-width: 700px;
         margin: 0 auto;
     }
 
