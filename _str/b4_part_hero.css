@@ -65,23 +65,21 @@
     }
 
     .hero ul._simpleSlider_ {
-        /*------ 3ヶ所の比率・サイズ合わせ ここから ------*/
-        min-height: 680px;
-        height: calc(100vw * 960 / 1440); /* 可変幅に対して画像と同比率分の高さ */
-        max-height: calc(100vh - 50px);
-        /*------ ここまで 3ヶ所の比率・サイズ合わせ ------*/
+        width: 100%;
+        height: 100%;
         animation: hero_parallax linear both;
         animation-timeline: view();
         animation-range: exit 0% exit 100%;
     }
 
+    .hero ul._simpleSlider_ li {
+        height: 100%;
+    }
+
     .hero ul._simpleSlider_ img {
-        /*------ 3ヶ所の比率・サイズ合わせ ここから ------*/
-        min-height: 680px;
-        min-width: 1020px;
-        /*------ ここまで 3ヶ所の比率・サイズ合わせ ------*/
-        height: auto;
         width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
 
     @keyframes hero_parallax {
