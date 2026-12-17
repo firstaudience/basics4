@@ -66,11 +66,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     await includePromise;
     basicUIInit({ deferStart: hasLoader });
 
-    if (hasLoader && deferredTasks.length > 0) {
-        await loaderReadyPromise;
-        while (deferredTasks.length > 0) {
-            const startTask = deferredTasks.shift();
-            startTask();
+        if (hasLoader) {
+            await loaderReadyPromise;
+            while (deferredTasks.length > 0) {
+                const startTask = deferredTasks.shift();
+                startTask();
+            }
         }
-    }
-});
+
+        document.body.classList.add('_ready_');
+    });
