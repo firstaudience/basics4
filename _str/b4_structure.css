@@ -14,17 +14,7 @@ body {
         + bgなど識別子
     */
 
-    --fz_ruby: .56rem;
-    --fz_small: .625rem;
-    --fz_sub: .75rem;
-    --fz_brief: .875rem;
-    --fz_medium: 1rem;
-    --fz_larger: 1.25rem;
-    --fz_large: 1.5rem;
-    --fz_double: 2rem;
-
-    --fz_menu_min: 1rem;
-    --fz_menu_max: 1.125rem;
+    /* 文字サイズ変数（--fz_*）は下部の mobile / desktop 各メディアクエリ内の :root で個別定義 */
 
     --ls_little: .05em;
     --ls_medium: .1em;
@@ -103,6 +93,21 @@ body {
 
 /*==================== mobile ====================*/
 @media all and (max-width: 599px) {
+
+    :root {
+        /* 基準（1rem = 4vw : b4_elements.css の html 定義）に対する SP 用文字サイズ */
+        --fz_ruby: .56rem;
+        --fz_small: .625rem;
+        --fz_sub: .75rem;
+        --fz_brief: .875rem;
+        --fz_medium: 1rem;
+        --fz_larger: 1.25rem;
+        --fz_large: 1.5rem;
+        --fz_double: 2rem;
+
+        --fz_menu_min: 1rem;
+        --fz_menu_max: 1.125rem;
+    }
 
     main {
         padding-top: 5vw;
@@ -351,6 +356,21 @@ body {
 
 /*==================== desktop ====================*/
 @media all and (min-width: 600px) {
+
+    :root {
+        /* 基準（1rem = 100% / 16px : b4_elements.css の html 定義）に対する PC 用文字サイズ */
+        --fz_ruby: .56rem;
+        --fz_small: .625rem;
+        --fz_sub: .75rem;
+        --fz_brief: .875rem;
+        --fz_medium: 1rem;
+        --fz_larger: 1.25rem;
+        --fz_large: 1.5rem;
+        --fz_double: 2rem;
+
+        --fz_menu_min: 1rem;
+        --fz_menu_max: 1.125rem;
+    }
 
     main {
         padding: 3.5rem 0;
