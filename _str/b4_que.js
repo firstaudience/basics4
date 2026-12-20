@@ -19,6 +19,21 @@ const applyTabletViewport = () => {
 
 applyTabletViewport();
 
+// SPメニュー内のリンクをクリックしたらハンバーガーメニュー（#_gmenu_on_）を閉じる
+const initGmenuAutoClose = () => {
+    document.addEventListener('click', (e) => {
+        if (!(e.target instanceof Element)) return;
+        if (!e.target.closest('.gmenu a[href]')) return;
+
+        const gmenuToggle = document.getElementById('_gmenu_on_');
+        if (gmenuToggle && gmenuToggle.checked) {
+            gmenuToggle.checked = false;
+        }
+    });
+};
+
+initGmenuAutoClose();
+
 const deferredTasks = [];
 
 const basicUIInit = (options = {}) => {

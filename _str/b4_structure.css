@@ -156,7 +156,7 @@ body {
 
     /*---------- ハンバーガーメニューUI ----------*/
 
-    header [for="gmenu_on"] {
+    header [for="_gmenu_on_"] {
         position: absolute;
         top: 0;
         right: var(--fz_brief);
@@ -170,7 +170,7 @@ body {
     }
 
     /* 通常時：真ん中の線（span） */
-    header [for="gmenu_on"] span {
+    header [for="_gmenu_on_"] span {
         position: relative;
         display: inline-block;
         width: 1.4rem;
@@ -181,8 +181,8 @@ body {
     }
 
     /* 通常時：上下の線（::before / ::after） */
-    header [for="gmenu_on"] span::before,
-    header [for="gmenu_on"] span::after {
+    header [for="_gmenu_on_"] span::before,
+    header [for="_gmenu_on_"] span::after {
         content: "";
         position: absolute;
         left: 0;
@@ -194,41 +194,41 @@ body {
     }
 
     /* 上の線・下の線の初期位置（中央線から ±0.5rem） */
-    header [for="gmenu_on"] span::before {
+    header [for="_gmenu_on_"] span::before {
         top: -0.5rem;
     }
 
-    header [for="gmenu_on"] span::after {
+    header [for="_gmenu_on_"] span::after {
         top: 0.5rem;
     }
 
     /* チェック時（展開中）：真ん中の線を透明にして消す */
-    #gmenu_on:checked~[for="gmenu_on"] span {
+    #_gmenu_on_:checked~[for="_gmenu_on_"] span {
         background-color: transparent;
     }
 
     /* チェック時：上の線を中央へ移動して 45度回転 */
-    #gmenu_on:checked~[for="gmenu_on"] span::before {
+    #_gmenu_on_:checked~[for="_gmenu_on_"] span::before {
         top: 0;
         transform: rotate(45deg);
     }
 
     /* チェック時：下の線を中央へ移動して -45度回転 */
-    #gmenu_on:checked~[for="gmenu_on"] span::after {
+    #_gmenu_on_:checked~[for="_gmenu_on_"] span::after {
         top: 0;
         transform: rotate(-45deg);
     }
 
-    #gmenu_on {
+    #_gmenu_on_ {
         position: absolute;
         left: -100vw;
     }
 
-    #gmenu_on:checked~.base_frame .gmenu {
+    #_gmenu_on_:checked~.base_frame .gmenu {
         display: block;
     }
 
-    header:has(#gmenu_on:checked) {
+    header:has(#_gmenu_on_:checked) {
         position: fixed;
         inset: 0;
         touch-action: none;
@@ -236,8 +236,8 @@ body {
         height: 100lvh;
     }
 
-    html:has(#gmenu_on:checked),
-    body:has(#gmenu_on:checked) {
+    html:has(#_gmenu_on_:checked),
+    body:has(#_gmenu_on_:checked) {
         width: 100vw;
         overflow: hidden;
         /* スクロール位置を保ったままスクロールを禁止 */
@@ -510,11 +510,11 @@ body {
         color: #fff;
     }
 
-    header [for="gmenu_on"] {
+    header [for="_gmenu_on_"] {
         display: none;
     }
 
-    input#gmenu_on {
+    input#_gmenu_on_ {
         display: none;
     }
 

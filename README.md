@@ -74,13 +74,13 @@
 
 ## 命名規則
 
-### クラス名
+### クラス名・識別子
 | 種別 | ルール | 例 |
 | :--- | :--- | :--- |
 | 基本クラス | スネークケース | `.base_frame`, `.has_sidebar`, `.disp_none` |
 | PC・タブレット限定（600px 以上） | 先頭に `_`（1 つ） | `._fit_width`, `._`（PC のみ表示） |
 | SP 限定（599px 以下） | 先頭に `__`（2 つ） | `.__fit_height`, `.__`（SP のみ表示） |
-| JS 連携・動的状態 | 前後を `_` で囲む | `._simpleSlider_`, `._current_`, `._next_`, `._waiting_` |
+| JS 連携・動的状態（`class` / `id` / `for` / `name` 等） | 前後を `_` で囲む（※アンカー用 `id` は対象外） | `._simpleSlider_`, `#_gmenu_on_`, `._current_`, `._next_`, `._waiting_` |
 
 ### ファイル名・JS 名前空間
 - **パーツファイル**: `/_str/b4_part_<name>.css` / `/_str/b4_part_<name>.js`
@@ -95,4 +95,4 @@
 
 - **レイアウト切替**: `<main>` に `.has_sidebar` と `.sidebar_left` または `.sidebar_right` を付けるだけで、HTML 構造を変えずに左右サイドバーを切り替えられます。
 - **ブループリント表示**: 要素に `data-blueprint="1"` / `"2"` / `"3"` を付けると枠線でレイアウト構造を可視化できます。
-- **CSS のみのナビゲーション**: `#gmenu_on` および `.toggle_submenu` により、JS なしで SP ハンバーガーメニュー＆アコーディオンが動作します。
+- **CSS ベースのナビゲーション**: `#_gmenu_on_` および `.toggle_submenu` により SP ハンバーガーメニュー＆アコーディオンが動作し、`b4_que.js` によりメニュー内リンク（ページ内アンカー含む）タップ時に自動で閉じます。
