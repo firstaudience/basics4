@@ -25,9 +25,16 @@
     }
 
     .hero ul._simpleSlider_ {
-        animation: hero_parallax linear both;
-        animation-timeline: view();
-        animation-range: exit 0% exit 100%;
+        position: relative;
+    }
+
+    /* Scroll-Driven Animations 非対応ブラウザ（iOS/iPadOS 18 以下の Safari 等）での translateY(30%) 固定を防ぐ */
+    @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+        .hero ul._simpleSlider_ {
+            animation: hero_parallax linear both;
+            animation-timeline: view();
+            animation-range: exit 0% exit 100%;
+        }
     }
 
     .hero ul._simpleSlider_ li {
@@ -65,11 +72,18 @@
     }
 
     .hero ul._simpleSlider_ {
+        position: relative;
         width: 100%;
         height: 100%;
-        animation: hero_parallax linear both;
-        animation-timeline: view();
-        animation-range: exit 0% exit 100%;
+    }
+
+    /* Scroll-Driven Animations 非対応ブラウザ（iOS/iPadOS 18 以下の Safari 等）での translateY(30%) 固定を防ぐ */
+    @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+        .hero ul._simpleSlider_ {
+            animation: hero_parallax linear both;
+            animation-timeline: view();
+            animation-range: exit 0% exit 100%;
+        }
     }
 
     .hero ul._simpleSlider_ li {
