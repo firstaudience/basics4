@@ -227,9 +227,12 @@ body {
     header:has(#_gmenu_on_:checked) {
         position: fixed;
         inset: 0;
+        height: 100dvh;
+    }
+
+    header:has(#_gmenu_on_:checked) .site_name,
+    header:has(#_gmenu_on_:checked) [for="_gmenu_on_"] {
         touch-action: none;
-        /* ← スワイプによるスクロール自体を無効化 */
-        height: 100lvh;
     }
 
     html:has(#_gmenu_on_:checked),
@@ -258,8 +261,12 @@ body {
     .gmenu {
         /* 初期状態 */
         display: none;
-        height: calc(100lvh - var(--h_mb_header));
-        overflow: scroll;
+        box-sizing: border-box;
+        height: calc(100dvh - var(--h_mb_header));
+        padding-bottom: env(safe-area-inset-bottom);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
     }
 
     .gmenu ul {
@@ -272,6 +279,11 @@ body {
     }
 
     .gmenu>ul {
+        /* iOS Safari でメニューが短い時も overscroll-behavior: contain を有効にするため 1px だけスクロール可能にする */
+        min-height: calc(100% + 1px);
+    }
+
+    .gmenu>ul>li:last-child {
         border-bottom: 1px solid var(--c_header_bg_dark);
     }
 
