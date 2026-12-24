@@ -109,10 +109,6 @@ body {
         --fz_menu_max: 1.125rem;
     }
 
-    main {
-        padding-top: 5vw;
-    }
-
     main [id] {
         scroll-margin-top: calc(var(--h_mb_header) + 2em);
     }
@@ -272,6 +268,7 @@ body {
         flex-direction: column;
         margin: 0;
         padding: 0;
+        font-size: var(--fz_menu_max);
     }
 
     .gmenu>ul {
@@ -293,7 +290,7 @@ body {
 
     .gmenu li a {
         display: block;
-        padding: var(--fz_small);
+        padding: var(--fz_brief);
     }
 
     .gmenu li:has(input.toggle_submenu) {
@@ -373,7 +370,7 @@ body {
     }
 
     main {
-        padding: 3.5rem 0;
+        padding: 0;
         min-width: var(--w_desktop_minw);
     }
 
