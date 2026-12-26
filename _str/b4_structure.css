@@ -377,8 +377,8 @@ body {
         --fz_large: 1.5rem;
         --fz_double: 2rem;
 
-        --fz_menu_min: 1rem;
-        --fz_menu_max: 1.125rem;
+        --fz_menu_min: .8125rem;
+        --fz_menu_max: 1rem;
     }
 
     main {
@@ -553,7 +553,7 @@ body {
         height: 100%;
         margin: 0;
         padding: 0;
-        font-size: min(1.4vw, var(--fz_menu_min));
+        font-size: clamp(var(--fz_menu_min),1.2vw,var(--fz_menu_max));
     }
 
     .gmenu>ul>li:nth-last-child(-n+2) input.toggle_submenu~ul {
